@@ -96,8 +96,12 @@
             border-radius: 50px;
             text-decoration: none;
             display: inline-block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
             font-weight: 600;
             margin-top: 15px;
+            border: none;
+            cursor: pointer;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             box-shadow: 0 8px 20px rgba(200, 125, 85, 0.35);
         }
@@ -122,33 +126,48 @@
             color: var(--primary);
         }
 
-/* Contenedor principal en cuadrícula de 2 columnas */
-.cards-cluster {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columnas de igual ancho */
-    gap: 24px;                            /* Espacio entre tarjetas */
-    max-width: 1000px;                    /* Ajusta según el ancho de tu sitio */
-    margin: 0 auto;                       /* Centrado horizontal */
-}
+        /* Imagen en sección Sobre mí */
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            margin: 35px auto 0;
+            border-radius: 24px;
+            border: 4px solid var(--white);
+            box-shadow: 0 12px 30px rgba(74, 124, 100, 0.14);
+            transition: transform 0.3s ease;
+        }
 
-/* Tarjetas con la misma altura */
-.service-card {
-    display: flex;
-    flex-direction: column;
-    padding: 28px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    height: 100%;                         /* Para que ocupen toda la fila */
-    box-sizing: border-box;
-}
+        .about-img:hover {
+            transform: translateY(-4px);
+        }
 
-/* Responsividad: En pantallas móviles pasan a 1 sola columna */
-@media (max-width: 768px) {
-    .cards-cluster {
-        grid-template-columns: 1fr;
-    }
-}
+        /* Contenedor principal en cuadrícula de 2 columnas */
+        .cards-cluster {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Tarjetas con la misma altura */
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            padding: 28px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .cards-cluster {
+                grid-template-columns: 1fr;
+            }
+        }
 
         /* Estilos diferenciados por tarjeta */
         .card-gold {
@@ -225,15 +244,55 @@
             transform: translateY(-2px);
         }
 
-        /* Sección Agenda */
-        .booking-box {
+        /* Sección Agenda compacta */
+        .booking-card {
             background: var(--white);
-            border-radius: 28px;
+            border-radius: 24px;
+            padding: 36px 28px;
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(74, 124, 100, 0.16);
+        }
+
+        .booking-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 22px;
+        }
+
+        .btn-secondary-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 12px 26px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-secondary-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .calendly-drawer {
+            display: none;
+            margin-top: 24px;
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
-            margin: 30px auto;
-            max-width: 900px;
-            border: 1px solid rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .calendly-drawer.is-open {
+            display: block;
         }
 
         .whatsapp-float {
@@ -248,8 +307,8 @@
             gap: 10px;
             font-weight: 600;
             box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
-            margin: 20px auto 0;
-            max-width: 250px;
+            margin: 24px auto 0;
+            max-width: 260px;
             transition: transform 0.3s;
         }
 
@@ -277,22 +336,7 @@
         footer .socials a:hover {
             color: var(--accent-warm);
         }
-/* Imagen en sección Sobre mí */
-.about-img {
-    display: block;
-    width: 100%;
-    max-width: 260px;             /* Controla el tamaño máximo */
-    height: auto;
-    margin: 35px auto 0;          /* Centra la imagen horizontalmente y da aire arriba */
-    border-radius: 24px;          /* Bordes orgánicos suaves */
-    border: 4px solid var(--white);
-    box-shadow: 0 12px 30px rgba(74, 124, 100, 0.14); /* Sombra sutil en tono verde salvia */
-    transition: transform 0.3s ease;
-}
 
-.about-img:hover {
-    transform: translateY(-4px);  /* Ligera elevación al pasar el cursor */
-}
         @media (min-width: 768px) {
             .hero h1 { font-size: 3.2rem; }
             section { padding: 75px 10%; }
@@ -329,69 +373,76 @@
         <div class="section-title">
             <h2>¿Cómo puedo ayudar a tu bienestar?</h2>
         </div>
-<!-- Cluster de 4 Tarjetas -->
-<div class="cards-cluster">
-    <!-- Tarjeta 1: Acento Dorado -->
-    <div class="service-card card-gold">
-        <div class="icon-circle">
-            <i class="fas fa-user-friends"></i>
+        <!-- Cluster de 4 Tarjetas -->
+        <div class="cards-cluster">
+            <!-- Tarjeta 1: Acento Dorado -->
+            <div class="service-card card-gold">
+                <div class="icon-circle">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <h3>Psicoterapia Individual</h3>
+                <p>Tratamiento especializado y reflexivo para adolescentes y adultos.</p>
+            </div>
+
+            <!-- Tarjeta 2: Acento Verde Bosque -->
+            <div class="service-card card-green">
+                <div class="icon-circle">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Psicoterapia en Adicciones</h3>
+                <p>Acompañamiento clínico integral para el proceso de recuperación y abstinencia como estilo de vida.</p>
+            </div>
+
+            <!-- Tarjeta 3: Acento Terracota -->
+            <div class="service-card card-terracota">
+                <div class="icon-circle">
+                    <i class="fas fa-people-roof"></i>
+                </div>
+                <h3>Apoyo y Orientación Familiar</h3>
+                <p>Espacio de contención y guía para la familia, porque la recuperación es un proceso que abraza y sostiene a todos.</p>
+            </div>
+
+            <!-- Tarjeta 4: Acento Terracota -->
+            <div class="service-card card-terracota">
+                <div class="icon-circle">
+                    <i class="fas fa-laptop-medical"></i>
+                </div>
+                <h3>Atencion Online</h3>
+                <p>Atención cercana y confidencial desde cualquier lugar, sin traslados.</p>
+            </div>
         </div>
-        <h3>Psicoterapia Individual</h3>
-        <p>Tratamiento especializado y reflexivo para adolescentes y adultos.</p>
-    </div>
+    </section>
 
-    <!-- Tarjeta 2: Acento Verde Bosque -->
-    <div class="service-card card-green">
-        <div class="icon-circle">
-            <i class="fas fa-seedling"></i>
-        </div>
-        <h3>Psicoterapia en Adicciones</h3>
-        <p>Acompañamiento clínico integral para el proceso de recuperación y abstinencia como estilo de vida.</p>
-    </div>
-
-      <!-- Tarjeta 4: Acento Terracota -->
-    <div class="service-card card-terracota">
-        <div class="icon-circle">
-            <i class="fas fa-laptop-medical"></i>
-        </div>
-        <h3>Apoyo y Orientación Familiar</h3>
-        <p>Espacio de contención y guía para la familia, porque la recuperación es un proceso que abraza y sostiene a todos.</p>
-    </div>
-
-
-    <!-- Tarjeta 4: Acento Terracota -->
-    <div class="service-card card-terracota">
-        <div class="icon-circle">
-            <i class="fas fa-laptop-medical"></i>
-        </div>
-        <h3>Atencion Online</h3>
-        <p>Atención cercana y confidencial desde cualquier lugar, sin traslados.</p>
-    </div>
-</div>
-
-    <!-- SECCIÓN DE AGENDAMIENTO REAL -->
+    <!-- SECCIÓN DE AGENDAMIENTO COMPACTA -->
     <section id="agendar">
         <div class="section-title">
             <h2>Agenda tu consulta</h2>
-            <p>Selecciona un espacio disponible en mi calendario oficial:</p>
+            <p>Modalidad presencial y online, con confirmación directa.</p>
         </div>
 
-        <div class="booking-box">
-            <!-- WIDGET INTEGRADO DE CALENDLY -->
-            <div class="calendly-inline-widget" 
-                 data-url="https://calendly.com/gomezpchristian?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=5b8a72" 
-                 style="min-width:320px; height:630px;">
+        <div class="booking-card">
+            <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">
+                Revisa disponibilidad y reserva tu sesión en pocos pasos, o escríbeme directamente si necesitas coordinar un horario especial.
+            </p>
+
+            <div class="booking-actions">
+                <button type="button" id="open-calendar-btn" class="btn-primary" style="margin-top: 0;">
+                    <i class="far fa-calendar-check"></i> Abrir calendario
+                </button>
+
+                <button type="button" id="toggle-calendly" class="btn-secondary-outline" aria-expanded="false">
+                    Ver horarios aquí
+                </button>
             </div>
-            <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+            <div id="calendly-drawer" class="calendly-drawer">
+                <div id="calendly-container" style="min-width:320px; height:580px;"></div>
+            </div>
+
+            <a href="https://wa.me/56964577838" class="whatsapp-float">
+                <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+            </a>
         </div>
-</div> 
-        <p style="text-align: center; margin-top: 30px; font-size: 0.9rem;">
-            ¿Tienes alguna duda? Contáctame directamente:
-        </p>
-        <a href="https://wa.me/56964577838" class="whatsapp-float">
-            <i class="fab fa-whatsapp"></i> Enviar WhatsApp
-        </a>
-        
     </section>
 
     <footer>
@@ -404,6 +455,60 @@
         </div>
         <p style="margin-top: 20px; font-size: 0.7rem;">&copy; Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        (function () {
+            const openBtn = document.getElementById('open-calendar-btn');
+            const toggleBtn = document.getElementById('toggle-calendly');
+            const drawer = document.getElementById('calendly-drawer');
+            const container = document.getElementById('calendly-container');
+            let initialized = false;
+
+            function ensureCalendlyLoaded() {
+                if (initialized) return;
+                initialized = true;
+
+                const loadWidget = function () {
+                    if (window.Calendly) {
+                        window.Calendly.initInlineWidget({
+                            url: 'https://calendly.com/gomezpchristian?hide_landing_page_details=1&hide_gdpr_banner=1&primary_color=5b8a72',
+                            parentElement: container
+                        });
+                    }
+                };
+
+                if (window.Calendly) {
+                    loadWidget();
+                } else {
+                    const script = document.createElement('script');
+                    script.src = 'https://assets.calendly.com/assets/external/widget.js';
+                    script.async = true;
+                    script.onload = loadWidget;
+                    document.body.appendChild(script);
+                }
+            }
+
+            function setDrawerState(shouldOpen) {
+                drawer.classList.toggle('is-open', shouldOpen);
+                toggleBtn.setAttribute('aria-expanded', String(shouldOpen));
+                toggleBtn.textContent = shouldOpen ? 'Ocultar horarios' : 'Ver horarios aquí';
+
+                if (shouldOpen) {
+                    ensureCalendlyLoaded();
+                }
+            }
+
+            toggleBtn.addEventListener('click', function () {
+                const currentlyOpen = drawer.classList.contains('is-open');
+                setDrawerState(!currentlyOpen);
+            });
+
+            openBtn.addEventListener('click', function () {
+                setDrawerState(true);
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        })();
+    </script>
 
 </body>
 </html>
