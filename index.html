@@ -898,8 +898,10 @@
             cargarDisponibilidadGoogle();
 
             // Contador de visitas
-            const countElement = document.getElementById('visit-count');
-            fetch('https://api.counterapi.dev/v1/psic-gabriela-cruz-cortes/visitas-web/up')
+          const countElement = document.getElementById('visit-count');
+            const CONTADOR_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT_EXEC';
+
+            fetch(CONTADOR_URL)
                 .then(r => r.json())
                 .then(data => {
                     if (data && typeof data.count === 'number') {
@@ -907,9 +909,7 @@
                     }
                 })
                 .catch(() => {
-                    let localVisits = parseInt(localStorage.getItem('gaby_local_visits') || '120', 10) + 1;
-                    localStorage.setItem('gaby_local_visits', localVisits);
-                    countElement.textContent = localVisits.toLocaleString('es-CL');
+                    countElement.textContent = '1';
                 });
         })();
     </script>
