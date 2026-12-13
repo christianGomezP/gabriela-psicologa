@@ -6,19 +6,22 @@
     <title>Psic. Gabriela Cruz Cortés | Bienestar y Salud Mental</title>
     
     <!-- Fuentes Elegantes -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Iconos -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
     <style>
         :root {
             --primary: #4a7c64;        /* Verde salvia profundo */
+            --primary-dark: #38614d;
+            --primary-soft: #eef5f1;
             --accent-warm: #c87d55;    /* Terracota / Ámbar cálido */
             --accent-gold: #d4a359;    /* Mostaza / Dorado suave */
             --dark: #2c3e50;
             --text-muted: #5a6b61;
             --bg-warm: #fcf9f5;        /* Beige cálido orgánico */
             --white: #ffffff;
+            --border-light: #e2e8e4;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
@@ -126,6 +129,11 @@
             color: var(--primary);
         }
 
+        .section-title p {
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
         /* Imagen en sección Sobre mí */
         .about-img {
             display: block;
@@ -203,22 +211,272 @@
         }
 
         /* =========================================
-           CALENDARIO MENSUAL DE DISPONIBILIDAD
+           SISTEMA DE AGENDAMIENTO ESTILO DOCFAV
            ========================================= */
-        .booking-wrapper {
+        .docfav-container {
             background: var(--white);
             border-radius: 24px;
-            padding: 36px 28px;
-            max-width: 960px;
+            max-width: 980px;
             margin: 0 auto;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-            border: 1px solid rgba(74, 124, 100, 0.16);
+            box-shadow: 0 15px 40px rgba(44, 62, 80, 0.08);
+            border: 1px solid rgba(74, 124, 100, 0.18);
+            overflow: hidden;
         }
 
+        /* Barra superior del widget */
+        .docfav-topbar {
+            background: linear-gradient(135deg, var(--primary) 0%, #3b6652 100%);
+            color: var(--white);
+            padding: 20px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .docfav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .docfav-brand img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        .docfav-brand-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .docfav-brand-info span {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            display: inline-block;
+        }
+
+        .btn-setup-gas {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-setup-gas:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Stepper (Indicador de 4 pasos) */
+        .docfav-stepper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: #f8faf9;
+            border-bottom: 1px solid var(--border-light);
+            padding: 14px 20px;
+            gap: 8px;
+        }
+
+        .step-pill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #94a3b8;
+            padding: 6px 10px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .step-pill .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-pill.active {
+            color: var(--primary);
+            font-weight: 600;
+            background: var(--primary-soft);
+        }
+
+        .step-pill.active .step-num {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .step-pill.done {
+            color: var(--primary);
+        }
+
+        .step-pill.done .step-num {
+            background: #22c55e;
+            color: var(--white);
+        }
+
+        @media (max-width: 680px) {
+            .docfav-stepper {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Cuerpo de los pasos */
+        .docfav-body {
+            padding: 32px 28px;
+        }
+
+        .docfav-step-panel {
+            display: none;
+            animation: fadeInStep 0.28s ease;
+        }
+
+        .docfav-step-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInStep {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .step-sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        /* PASO 1: Tarjetas de Servicios */
+        .services-select-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        @media (max-width: 820px) {
+            .services-select-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .booking-service-card {
+            border: 2px solid var(--border-light);
+            border-radius: 16px;
+            padding: 22px 20px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--white);
+            position: relative;
+        }
+
+        .booking-service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(74, 124, 100, 0.12);
+        }
+
+        .booking-service-card.selected {
+            border-color: var(--primary);
+            background: #f5faf7;
+        }
+
+        .svc-badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .booking-service-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .booking-service-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .svc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid #edf2ef;
+        }
+
+        .svc-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .svc-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        /* PASO 2: Calendario y Horarios */
         .calendar-layout {
             display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 32px;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 28px;
             align-items: start;
         }
 
@@ -228,28 +486,35 @@
             }
         }
 
+        .cal-box {
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
         .cal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .cal-header h3 {
-            font-size: 1.45rem;
+            font-size: 1.35rem;
             color: var(--primary);
             text-transform: capitalize;
         }
 
         .cal-nav-btn {
-            background: #eef5f1;
+            background: var(--primary-soft);
             color: var(--primary);
             border: none;
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 1rem;
+            font-size: 0.95rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -271,7 +536,7 @@
             grid-template-columns: repeat(7, 1fr);
             text-align: center;
             font-weight: 600;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             margin-bottom: 10px;
         }
@@ -279,44 +544,40 @@
         .cal-days-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 8px;
+            gap: 6px;
         }
 
         .cal-day {
             aspect-ratio: 1 / 1;
-            border-radius: 14px;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 500;
-            position: relative;
             border: 1px solid transparent;
             transition: all 0.2s ease;
             user-select: none;
         }
 
-        .cal-day.empty {
-            background: transparent;
-        }
+        .cal-day.empty { background: transparent; }
 
-        /* Día disponible */
         .cal-day.available {
-            background: #eef5f1;
+            background: var(--primary-soft);
             color: var(--primary);
             font-weight: 600;
             cursor: pointer;
-            border-color: rgba(74, 124, 100, 0.25);
+            border-color: rgba(74, 124, 100, 0.22);
         }
 
         .cal-day.available::after {
             content: '';
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             background: #25a55f;
             border-radius: 50%;
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         .cal-day.available:hover {
@@ -324,18 +585,14 @@
             transform: translateY(-2px);
         }
 
-        /* Día seleccionado */
         .cal-day.selected {
             background: var(--primary) !important;
             color: var(--white) !important;
             box-shadow: 0 6px 14px rgba(74, 124, 100, 0.35);
         }
 
-        .cal-day.selected::after {
-            background: var(--white);
-        }
+        .cal-day.selected::after { background: var(--white); }
 
-        /* Día ocupado / completo */
         .cal-day.busy {
             background: #faede6;
             color: #b56c45;
@@ -344,94 +601,79 @@
             opacity: 0.85;
         }
 
-        .cal-day.busy::after {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--accent-warm);
-            border-radius: 50%;
-            margin-top: 3px;
-        }
-
-        /* Día pasado o fin de semana */
         .cal-day.disabled {
-            background: #f4f4f4;
-            color: #b0b7b3;
+            background: #f5f5f5;
+            color: #b8bfbb;
             cursor: not-allowed;
         }
 
-        /* Leyenda de estados */
         .cal-legend {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 20px;
-            padding-top: 16px;
+            gap: 14px;
+            margin-top: 16px;
+            padding-top: 14px;
             border-top: 1px solid #eee;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
         .dot-avail { background: #25a55f; }
         .dot-busy { background: var(--accent-warm); }
         .dot-off { background: #ccc; }
 
-        /* Panel lateral de horarios */
+        /* Panel de horarios */
         .slots-panel {
             background: var(--bg-warm);
             border-radius: 18px;
-            padding: 24px;
-            border: 1px solid rgba(200, 125, 85, 0.2);
+            padding: 22px;
+            border: 1px solid rgba(200, 125, 85, 0.22);
         }
 
         .slots-panel h4 {
             font-family: 'Playfair Display', serif;
             font-size: 1.25rem;
             color: var(--dark);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .slots-subtitle {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .time-slots-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        @media (max-width: 480px) {
+            .time-slots-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         .time-slot {
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1.5px solid rgba(74, 124, 100, 0.3);
+            padding: 9px 8px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(74, 124, 100, 0.28);
             background: var(--white);
             color: var(--primary);
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             cursor: pointer;
             text-align: center;
-            transition: all 0.2s;
+            transition: all 0.18s;
         }
 
         .time-slot:hover:not(.taken) {
             border-color: var(--primary);
-            background: #eef5f1;
+            background: var(--primary-soft);
         }
 
         .time-slot.active {
@@ -448,8 +690,29 @@
             cursor: not-allowed;
         }
 
+        /* PASO 3: Formulario del Paciente */
+        .patient-form-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 820px) {
+            .patient-form-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 540px) {
+            .form-row-2 { grid-template-columns: 1fr; }
+        }
+
         .booking-form-group {
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             text-align: left;
         }
 
@@ -458,48 +721,234 @@
             font-size: 0.82rem;
             font-weight: 600;
             color: var(--dark);
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .booking-form-group input,
-        .booking-form-group select {
+        .booking-form-group select,
+        .booking-form-group textarea {
             width: 100%;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: 10px;
-            border: 1px solid #d5ddd8;
+            border: 1.5px solid #d5ddd8;
             font-family: 'Poppins', sans-serif;
             font-size: 0.9rem;
             background: var(--white);
+            transition: border-color 0.2s;
         }
 
-        .btn-confirm-wa {
-            width: 100%;
-            background: #25d366;
+        .booking-form-group input:focus,
+        .booking-form-group select:focus,
+        .booking-form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .lopd-box {
+            background: #f8faf9;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .lopd-box input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .summary-card {
+            background: var(--bg-warm);
+            border: 1px solid rgba(200, 125, 85, 0.25);
+            border-radius: 18px;
+            padding: 22px;
+            height: fit-content;
+        }
+
+        .summary-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(74, 124, 100, 0.15);
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.88rem;
+        }
+
+        .summary-item span:first-child { color: var(--text-muted); }
+        .summary-item span:last-child { font-weight: 600; color: var(--dark); text-align: right; }
+
+        /* Botones de navegación del widget */
+        .docfav-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-light);
+            gap: 12px;
+        }
+
+        .btn-step-back {
+            background: #f1f5f3;
+            color: var(--dark);
+            border: none;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-step-back:hover { background: #e2ebe6; }
+
+        .btn-step-next {
+            background: var(--primary);
             color: var(--white);
             border: none;
-            padding: 13px 20px;
+            padding: 12px 28px;
             border-radius: 30px;
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 18px rgba(74, 124, 100, 0.28);
+            transition: all 0.2s;
+        }
+
+        .btn-step-next:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-step-next:disabled {
+            background: #b8c4be;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* PASO 4: Confirmación */
+        .confirmation-box {
+            text-align: center;
+            max-width: 560px;
+            margin: 10px auto;
+        }
+
+        .check-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+
+        .confirm-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 520px) {
+            .confirm-actions-grid { grid-template-columns: 1fr; }
+        }
+
+        .btn-wa-confirm {
+            background: #25d366;
+            color: var(--white);
+            border: none;
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            margin-top: 14px;
-            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
-            transition: transform 0.2s;
+            text-decoration: none;
         }
 
-        .btn-confirm-wa:hover:not(:disabled) {
-            transform: translateY(-2px);
+        .btn-ics-download {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1.5px solid rgba(74, 124, 100, 0.3);
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
-        .btn-confirm-wa:disabled {
-            background: #b8c4be;
-            box-shadow: none;
-            cursor: not-allowed;
+        /* Modal técnico Google Apps Script */
+        .gas-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .gas-modal-overlay.open { display: flex; }
+
+        .gas-modal {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 28px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+        }
+
+        .gas-code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.78rem;
+            overflow-x: auto;
+            max-height: 280px;
+            margin: 14px 0;
+            white-space: pre;
         }
 
         /* Footer & Contador */
@@ -612,75 +1061,346 @@
         </div>
     </section>
 
-    <!-- SECCIÓN CALENDARIO MENSUAL DE DISPONIBILIDAD -->
+    <!-- ==========================================================
+         SECCIÓN DE AGENDAMIENTO PROFESIONAL (ESTILO DOCFAV)
+         ========================================================== -->
+    <!-- ==========================================================
+         SECCIÓN DE AGENDAMIENTO PROFESIONAL (ESTILO DOCFAV)
+         ========================================================== -->
     <section id="agendar">
         <div class="section-title">
-            <h2>Disponibilidad y Agenda</h2>
-            <p>Consulta los días disponibles del mes y reserva tu horario directamente.</p>
+            <h2>Agenda tu Sesión</h2>
+            <p>Selecciona el tipo de consulta, elige tu horario en tiempo real y recibe confirmación inmediata.</p>
         </div>
 
-        <div class="booking-wrapper">
-            <div class="calendar-layout">
-                <!-- Columna Izquierda: Mes -->
-                <div>
-                    <div class="cal-header">
-                        <button type="button" id="prev-month" class="cal-nav-btn" aria-label="Mes anterior">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <h3 id="cal-month-title">Mes Año</h3>
-                        <button type="button" id="next-month" class="cal-nav-btn" aria-label="Mes siguiente">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
+        <div class="docfav-container">
+            <!-- Cabecera del Portal -->
+            <div class="docfav-topbar">
+                <div class="docfav-brand">
+                    <img src="gaby.jpg" alt="Psic. Gabriela Cruz" onerror="this.style.display='none'">
+                    <div class="docfav-brand-info">
+                        <h3>Psic. Gabriela Cruz Cortés</h3>
+                        <span><span class="status-dot"></span> Agenda conectada a Google Calendar · Lun a Dom (09:00 - 20:00)</span>
                     </div>
+                </div>
+ 
+            </div>
 
-                    <div class="cal-weekdays">
-                        <div>Lun</div>
-                        <div>Mar</div>
-                        <div>Mié</div>
-                        <div>Jue</div>
-                        <div>Vie</div>
-                        <div>Sáb</div>
-                        <div>Dom</div>
-                    </div>
+            <!-- Barra de 4 Pasos -->
+            <div class="docfav-stepper">
+                <div class="step-pill active" id="pill-1">
+                    <span class="step-num">1</span>
+                    <span>Tipo de Sesión</span>
+                </div>
+                <div class="step-pill" id="pill-2">
+                    <span class="step-num">2</span>
+                    <span>Fecha y Hora</span>
+                </div>
+                <div class="step-pill" id="pill-3">
+                    <span class="step-num">3</span>
+                    <span>Tus Datos</span>
+                </div>
+                <div class="step-pill" id="pill-4">
+                    <span class="step-num">4</span>
+                    <span>Confirmación</span>
+                </div>
+            </div>
 
-                    <div id="cal-days-grid" class="cal-days-grid"></div>
+            <div class="docfav-body">
+                <!-- PASO 1: SELECCIÓN DE SERVICIO (HTML estático para carga instantánea) -->
+                <div class="docfav-step-panel active" id="step-1">
+                    <h3 class="step-heading">1. Selecciona el motivo o modalidad de consulta</h3>
+                    <p class="step-sub">Elige la opción que mejor se adapte a lo que necesitas hoy.</p>
 
-                    <div class="cal-legend">
-                        <div class="legend-item"><span class="dot dot-avail"></span> Disponible</div>
-                        <div class="legend-item"><span class="dot dot-busy"></span> Ocupado / Sin cupos</div>
-                        <div class="legend-item"><span class="dot dot-off"></span> No hábil / Pasado</div>
+                    <div class="services-select-grid" id="services-grid">
+                        <div class="booking-service-card selected" data-id="primera-consulta" data-titulo="Primera Consulta / Evaluación" data-duracion="50" data-precio="$30.000">
+                            <div>
+                                <span class="svc-badge">Primera vez</span>
+                                <h4>Primera Consulta / Evaluación</h4>
+                                <p>Sesión inicial de acogida, evaluación clínica y definición de objetivos terapéuticos.</p>
+                            </div>
+                            <div class="svc-footer">
+                                <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
+                                <span class="svc-price">$30.000</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-service-card" data-id="psicoterapia-individual" data-titulo="Sesión Psicoterapia Individual" data-duracion="50" data-precio="$30.000">
+                            <div>
+                                <span class="svc-badge">Seguimiento</span>
+                                <h4>Sesión Psicoterapia Individual</h4>
+                                <p>Acompañamiento clínico continuo para adolescentes y adultos en traumas, vínculos y bienestar.</p>
+                            </div>
+                            <div class="svc-footer">
+                                <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
+                                <span class="svc-price">$30.000</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-service-card" data-id="adicciones-familia" data-titulo="Adicciones u Orientación Familiar" data-duracion="50" data-precio="$35.000">
+                            <div>
+                                <span class="svc-badge">Especialidad</span>
+                                <h4>Adicciones u Orientación Familiar</h4>
+                                <p>Intervención especializada en recuperación, prevención de recaídas o contención familiar.</p>
+                            </div>
+                            <div class="svc-footer">
+                                <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
+                                <span class="svc-price">$35.000</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Horarios y Reserva -->
-                <div class="slots-panel">
-                    <h4 id="selected-date-label">Selecciona un día</h4>
-                    <p id="slots-helper" class="slots-subtitle">Haz clic en cualquier día verde del calendario para ver las horas libres.</p>
+                <!-- PASO 2: FECHA Y BLOQUE HORARIO -->
+                <div class="docfav-step-panel" id="step-2">
+                    <h3 class="step-heading">2. Elige el día y horario disponible</h3>
+                    <p class="step-sub">Disponibilidad sincronizada de lunes a domingo entre las 09:00 y 20:00 hrs.</p>
 
-                    <div id="time-slots-container" class="time-slots-grid"></div>
+                    <div class="calendar-layout">
+                        <div class="cal-box">
+                            <div class="cal-header">
+                                <button type="button" id="prev-month" class="cal-nav-btn" aria-label="Mes anterior">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <h3 id="cal-month-title">Mes Año</h3>
+                                <button type="button" id="next-month" class="cal-nav-btn" aria-label="Mes siguiente">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
 
-                    <div id="booking-inputs" style="display: none;">
-                        <div class="booking-form-group">
-                            <label for="patient-name">Tu nombre</label>
-                            <input type="text" id="patient-name" placeholder="Ej. Camila Muñoz">
+                            <div class="cal-weekdays">
+                                <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+                            </div>
+
+                            <div id="cal-days-grid" class="cal-days-grid"></div>
+
+                            <div class="cal-legend">
+                                <div class="legend-item"><span class="dot dot-avail"></span> Disponible</div>
+                                <div class="legend-item"><span class="dot dot-busy"></span> Sin cupos</div>
+                                <div class="legend-item"><span class="dot dot-off"></span> Fecha pasada</div>
+                            </div>
                         </div>
 
-                        <div class="booking-form-group">
-                            <label for="session-modality">Modalidad</label>
-                            <select id="session-modality">
-                                <option value="Online (Videollamada)">Online (Videollamada)</option>
-                                <option value="Presencial">Presencial</option>
-                            </select>
+                        <div class="slots-panel">
+                            <h4 id="selected-date-label">Selecciona un día</h4>
+                            <p id="slots-helper" class="slots-subtitle">Haz clic en un día disponible del calendario.</p>
+                            <div id="time-slots-container" class="time-slots-grid"></div>
                         </div>
+                    </div>
 
-                        <button type="button" id="confirm-booking-btn" class="btn-confirm-wa" disabled>
-                            <i class="fab fa-whatsapp"></i> Solicitar esta hora por WhatsApp
+                    <div class="docfav-actions">
+                        <button type="button" class="btn-step-back" id="back-to-1">
+                            <i class="fas fa-arrow-left"></i> Cambiar servicio
                         </button>
+                        <button type="button" class="btn-step-next" id="go-to-3" disabled>
+                            Continuar con mis datos <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 3: FICHA DE REGISTRO DEL PACIENTE -->
+                <div class="docfav-step-panel" id="step-3">
+                    <h3 class="step-heading">3. Completa tus datos de contacto</h3>
+                    <p class="step-sub">Esta información permite generar tu ficha clínica y enviarte el recordatorio de sesión.</p>
+
+                    <div class="patient-form-grid">
+                        <div>
+                            <div class="form-row-2">
+                                <div class="booking-form-group">
+                                    <label for="patient-name">Nombre y Apellido *</label>
+                                    <input type="text" id="patient-name" placeholder="Ej. Camila Muñoz" required>
+                                </div>
+                                <div class="booking-form-group">
+                                    <label for="patient-rut">RUT (Opcional)</label>
+                                    <input type="text" id="patient-rut" placeholder="Ej. 18.456.789-0">
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div class="booking-form-group">
+                                    <label for="patient-email">Correo electrónico *</label>
+                                    <input type="email" id="patient-email" placeholder="camila@correo.com" required>
+                                </div>
+                                <div class="booking-form-group">
+                                    <label for="patient-phone">Teléfono / WhatsApp *</label>
+                                    <input type="tel" id="patient-phone" placeholder="+56 9 1234 5678" required>
+                                </div>
+                            </div>
+
+                            <div class="booking-form-group">
+                                <label for="session-modality">Modalidad de atención *</label>
+                                <select id="session-modality">
+                                    <option value="Online (Google Meet / Videollamada)">Online (Videollamada)</option>
+                                    <option value="Presencial">Presencial</option>
+                                </select>
+                            </div>
+
+                            <div class="booking-form-group">
+                                <label for="patient-notes">Breve motivo de consulta (Confidencial - Opcional)</label>
+                                <textarea id="patient-notes" rows="2" placeholder="Cuéntame brevemente qué te gustaría trabajar en esta sesión..."></textarea>
+                            </div>
+
+                            <label class="lopd-box">
+                                <input type="checkbox" id="lopd-consent">
+                                <span>Acepto el tratamiento confidencial de mis datos personales para la gestión de agenda y atención clínica, conforme a la normativa de protección de datos y secreto profesional.</span>
+                            </label>
+                        </div>
+
+                        <div class="summary-card">
+                            <h4>Resumen de tu reserva</h4>
+                            <div class="summary-item">
+                                <span>Profesional</span>
+                                <span>Psic. Gabriela Cruz</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Servicio</span>
+                                <span id="sum-service">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Fecha</span>
+                                <span id="sum-date">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Horario</span>
+                                <span id="sum-time">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Duración</span>
+                                <span id="sum-duration">50 min</span>
+                            </div>
+                            <div class="summary-item" style="border-top: 1px dashed #d5ddd8; padding-top: 10px; margin-top: 10px;">
+                                <span>Valor sesión</span>
+                                <span id="sum-price" style="color: var(--primary); font-size: 1.05rem;">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="docfav-actions">
+                        <button type="button" class="btn-step-back" id="back-to-2">
+                            <i class="fas fa-arrow-left"></i> Cambiar fecha/hora
+                        </button>
+                        <button type="button" class="btn-step-next" id="submit-booking-btn" disabled>
+                            <i class="fas fa-check-circle"></i> Confirmar Reserva
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 4: CONFIRMACIÓN EXITOSA -->
+                <div class="docfav-step-panel" id="step-4">
+                    <div class="confirmation-box">
+                        <div class="check-circle">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3 class="step-heading">¡Tu solicitud de reserva está lista!</h3>
+                        <p class="step-sub">Hemos registrado los detalles de tu sesión. Envía tu confirmación por WhatsApp o descarga el recordatorio en tu calendario.</p>
+
+                        <div class="summary-card" style="text-align: left; margin-top: 18px;">
+                            <div class="summary-item">
+                                <span>Paciente</span>
+                                <span id="conf-patient">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Servicio</span>
+                                <span id="conf-service">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Fecha y Hora</span>
+                                <span id="conf-datetime">-</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Modalidad</span>
+                                <span id="conf-modality">-</span>
+                            </div>
+                        </div>
+
+                        <div class="confirm-actions-grid">
+                            <a href="#" target="_blank" rel="noopener" id="wa-direct-link" class="btn-wa-confirm">
+                                <i class="fab fa-whatsapp fa-lg"></i> Enviar aviso por WhatsApp
+                            </a>
+                            <button type="button" id="download-ics-btn" class="btn-ics-download">
+                                <i class="fas fa-calendar-plus"></i> Guardar en mi Calendario (.ics)
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 22px;">
+                            <button type="button" class="btn-step-back" id="reset-booking-btn">
+                                Agendar otra sesión
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Modal con el código de Google Apps Script para escritura automática en Google Calendar + Google Sheets -->
+    <div class="gas-modal-overlay" id="gas-modal">
+        <div class="gas-modal">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h3 style="color: var(--primary); font-size: 1.35rem;">Automatización Total con Google Apps Script</h3>
+                <button type="button" id="close-gas-modal" style="background:none; border:none; font-size:1.4rem; cursor:pointer;">&times;</button>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+                Actualmente tu calendario ya <strong>lee tus horas ocupadas en vivo</strong> usando tu <code>GOOGLE_API_KEY</code>. Si además quieres que al confirmar una reserva se <strong>cree el evento automáticamente en tu Google Calendar</strong>, se envíe un correo al paciente y se guarde en una planilla (Ficha de Pacientes), pega este código en <a href="https://script.google.com" target="_blank" style="color: var(--primary); font-weight:600;">script.google.com</a> y coloca la URL resultante en <code>APPS_SCRIPT_BOOKING_URL</code>:
+            </p>
+            <div class="gas-code-block" id="gas-code-text">const CALENDAR_ID = 'e33511bb26016df057494d46b3187e2ab88e2e027ba59788355a9aace4735959@group.calendar.google.com';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const cal = CalendarApp.getCalendarById(CALENDAR_ID);
+    
+    const [y, m, d] = data.date.split('-').map(Number);
+    const [hh, mm] = data.time.split(':').map(Number);
+    const start = new Date(y, m - 1, d, hh, mm);
+    const end = new Date(start.getTime() + (data.duration || 50) * 60000);
+
+    // 1. Verificar que el bloque siga libre
+    const conflicts = cal.getEvents(start, end);
+    if (conflicts.length > 0) {
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: false, error: 'Este horario acaba de ser reservado.'
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // 2. Crear evento en Google Calendar
+    const title = `Sesión: ${data.name} (${data.service})`;
+    const desc = `Paciente: ${data.name}
+RUT: ${data.rut || 'No informado'}
+Teléfono: ${data.phone}
+Email: ${data.email}
+Modalidad: ${data.modality}
+Motivo: ${data.notes || '-'}`;
+    const event = cal.createEvent(title, start, end, {
+      description: desc,
+      guests: data.email,
+      sendInvites: true
+    });
+
+    // 3. Guardar registro en Google Sheets (opcional: crea una hoja activa)
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    if (ss) {
+      const sheet = ss.getSheets()[0];
+      sheet.appendRow([new Date(), data.date, data.time, data.name, data.rut, data.email, data.phone, data.service, data.modality, data.notes]);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({
+      ok: true, eventId: event.getId()
+    })).setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({
+      ok: false, error: err.toString()
+    })).setMimeType(ContentService.MimeType.JSON);
+  }
+}</div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" id="copy-gas-btn" class="btn-step-next" style="padding: 9px 18px; font-size: 0.85rem;">
+                    <i class="fas fa-copy"></i> Copiar código Apps Script
+                </button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p>Psicóloga Gabriela Cruz Cortés</p>
@@ -701,25 +1421,32 @@
     </footer>
 
     <script>
-        // ==========================================================
-        // PEGA AQUÍ TUS DOS DATOS DE GOOGLE
-        // ==========================================================
         const GOOGLE_API_KEY = 'AIzaSyA8k2XvXr33qkdEJS-3ckWzLery04pLjqk';
         const CALENDAR_ID = 'e33511bb26016df057494d46b3187e2ab88e2e027ba59788355a9aace4735959@group.calendar.google.com';
+        const APPS_SCRIPT_BOOKING_URL = 'https://script.google.com/macros/s/AKfycbzlOqceLO0h9LvksW3JU5a1REW4bdo_Pc1lK8-slsvdnFGjmvZRpclPF4TauIxIpnD1/exec';
 
         const CONFIG_AGENDA = {
             whatsappNumero: '56964577838',
-            diasLaborales: [1, 2, 3, 4, 5], // Lunes a Viernes
-            horariosBase: ['09:30', '11:00', '15:00', '16:30', '18:00'],
+            diasLaborales: [0, 1, 2, 3, 4, 5, 6],
+            horariosBase: [
+                '09:00', '10:00', '11:00', '12:00', '13:00', '14:00',
+                '15:00', '16:00', '17:00', '18:00', '19:00'
+            ],
             duracionMinutos: 50
         };
 
-        (function () {
+        document.addEventListener('DOMContentLoaded', function () {
             const hoy = new Date();
             hoy.setHours(0, 0, 0, 0);
 
             let currentYear = hoy.getFullYear();
             let currentMonth = hoy.getMonth();
+            let selectedService = {
+                id: 'primera-consulta',
+                titulo: 'Primera Consulta / Evaluación',
+                duracion: 50,
+                precio: '$30.000'
+            };
             let selectedDateStr = null;
             let selectedTimeStr = null;
             let bloquesOcupados = [];
@@ -731,15 +1458,52 @@
             const selectedDateLabel = document.getElementById('selected-date-label');
             const slotsHelper = document.getElementById('slots-helper');
             const slotsContainer = document.getElementById('time-slots-container');
-            const bookingInputs = document.getElementById('booking-inputs');
+
+            const goTo3Btn = document.getElementById('go-to-3');
+            const backTo1Btn = document.getElementById('back-to-1');
+            const backTo2Btn = document.getElementById('back-to-2');
+            const submitBookingBtn = document.getElementById('submit-booking-btn');
+            const resetBookingBtn = document.getElementById('reset-booking-btn');
+
             const patientNameInput = document.getElementById('patient-name');
+            const patientRutInput = document.getElementById('patient-rut');
+            const patientEmailInput = document.getElementById('patient-email');
+            const patientPhoneInput = document.getElementById('patient-phone');
             const modalitySelect = document.getElementById('session-modality');
-            const confirmBtn = document.getElementById('confirm-booking-btn');
+            const patientNotesInput = document.getElementById('patient-notes');
+            const lopdCheckbox = document.getElementById('lopd-consent');
 
             const mesesES = [
                 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
                 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
             ];
+
+            function goToStep(stepNum) {
+                for (let i = 1; i <= 4; i++) {
+                    const panel = document.getElementById(`step-${i}`);
+                    const pill = document.getElementById(`pill-${i}`);
+                    panel.classList.toggle('active', i === stepNum);
+                    pill.classList.remove('active', 'done');
+                    if (i === stepNum) pill.classList.add('active');
+                    if (i < stepNum) pill.classList.add('done');
+                }
+                document.getElementById('agendar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Selección de tarjetas del Paso 1
+            document.querySelectorAll('.booking-service-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.booking-service-card').forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                    selectedService = {
+                        id: card.dataset.id,
+                        titulo: card.dataset.titulo,
+                        duracion: Number(card.dataset.duracion),
+                        precio: card.dataset.precio
+                    };
+                    goToStep(2);
+                });
+            });
 
             function formatISODate(year, month, day) {
                 return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -757,6 +1521,8 @@
                 const [hh, mm] = hourStr.split(':').map(Number);
                 const slotStart = new Date(y, m - 1, d, hh, mm).getTime();
                 const slotEnd = slotStart + CONFIG_AGENDA.duracionMinutos * 60 * 1000;
+
+                if (slotStart < Date.now() + 30 * 60 * 1000) return true;
 
                 return bloquesOcupados.some(ev => {
                     const evStart = new Date(ev.start).getTime();
@@ -797,7 +1563,7 @@
                         const horasLibres = CONFIG_AGENDA.horariosBase.filter(h => !isSlotBusy(isoStr, h));
                         if (horasLibres.length === 0) {
                             cell.classList.add('busy');
-                            cell.title = 'Día ocupado';
+                            cell.title = 'Sin cupos disponibles';
                         } else {
                             cell.classList.add('available');
                             cell.title = `${horasLibres.length} horarios disponibles`;
@@ -812,14 +1578,13 @@
             function selectDay(isoStr) {
                 selectedDateStr = isoStr;
                 selectedTimeStr = null;
-                confirmBtn.disabled = true;
+                goTo3Btn.disabled = true;
                 renderCalendar();
 
                 const readable = formatReadableDate(isoStr);
                 selectedDateLabel.textContent = readable.charAt(0).toUpperCase() + readable.slice(1);
-                slotsHelper.textContent = 'Elige uno de los horarios disponibles:';
+                slotsHelper.textContent = 'Selecciona un bloque horario disponible:';
                 slotsContainer.innerHTML = '';
-                bookingInputs.style.display = 'block';
 
                 CONFIG_AGENDA.horariosBase.forEach(hour => {
                     const btn = document.createElement('button');
@@ -835,12 +1600,36 @@
                             document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('active'));
                             btn.classList.add('active');
                             selectedTimeStr = hour;
-                            confirmBtn.disabled = false;
+                            goTo3Btn.disabled = false;
                         });
                     }
                     slotsContainer.appendChild(btn);
                 });
             }
+
+            patientRutInput.addEventListener('input', (e) => {
+                let val = e.target.value.replace(/[^0-9kK]/g, '').toUpperCase();
+                if (val.length > 1) {
+                    const body = val.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                    const dv = val.slice(-1);
+                    e.target.value = `${body}-${dv}`;
+                } else {
+                    e.target.value = val;
+                }
+            });
+
+            function validateForm() {
+                const nameOk = patientNameInput.value.trim().length >= 3;
+                const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(patientEmailInput.value.trim());
+                const phoneOk = patientPhoneInput.value.trim().length >= 8;
+                const consentOk = lopdCheckbox.checked;
+                submitBookingBtn.disabled = !(nameOk && emailOk && phoneOk && consentOk);
+            }
+
+            [patientNameInput, patientEmailInput, patientPhoneInput, lopdCheckbox].forEach(el => {
+                el.addEventListener('input', validateForm);
+                el.addEventListener('change', validateForm);
+            });
 
             prevBtn.addEventListener('click', () => {
                 if (currentMonth === 0) { currentMonth = 11; currentYear--; } else { currentMonth--; }
@@ -852,25 +1641,135 @@
                 renderCalendar();
             });
 
-            confirmBtn.addEventListener('click', () => {
+            backTo1Btn.addEventListener('click', () => goToStep(1));
+            backTo2Btn.addEventListener('click', () => goToStep(2));
+
+            goTo3Btn.addEventListener('click', () => {
                 if (!selectedDateStr || !selectedTimeStr) return;
-
-                const nombre = patientNameInput.value.trim() || 'un paciente';
-                const modalidad = modalitySelect.value;
-                const fechaLegible = formatReadableDate(selectedDateStr);
-
-                const mensaje = `Hola Psicóloga Gabriela, soy *${nombre}*. Vi su calendario en la web y me gustaría reservar una sesión:\n\n` +
-                                `📅 *Día:* ${fechaLegible}\n` +
-                                `⏰ *Hora:* ${selectedTimeStr} hrs\n` +
-                                `💻 *Modalidad:* ${modalidad}\n\n` +
-                                `¿Me confirma si sigue disponible?`;
-
-                window.open(`https://wa.me/${CONFIG_AGENDA.whatsappNumero}?text=${encodeURIComponent(mensaje)}`, '_blank', 'noopener');
+                const readable = formatReadableDate(selectedDateStr);
+                document.getElementById('sum-service').textContent = selectedService.titulo;
+                document.getElementById('sum-date').textContent = readable.charAt(0).toUpperCase() + readable.slice(1);
+                document.getElementById('sum-time').textContent = `${selectedTimeStr} hrs`;
+                document.getElementById('sum-duration').textContent = `${selectedService.duracion} min`;
+                document.getElementById('sum-price').textContent = selectedService.precio;
+                goToStep(3);
             });
 
-            // Consulta directa a Google Calendar FreeBusy API
+            submitBookingBtn.addEventListener('click', async () => {
+                const payload = {
+                    service: selectedService.titulo,
+                    duration: selectedService.duracion,
+                    price: selectedService.precio,
+                    date: selectedDateStr,
+                    time: selectedTimeStr,
+                    name: patientNameInput.value.trim(),
+                    rut: patientRutInput.value.trim(),
+                    email: patientEmailInput.value.trim(),
+                    phone: patientPhoneInput.value.trim(),
+                    modality: modalitySelect.value,
+                    notes: patientNotesInput.value.trim()
+                };
+
+                submitBookingBtn.disabled = true;
+                submitBookingBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando reserva...';
+
+                if (APPS_SCRIPT_BOOKING_URL) {
+                    try {
+                        await fetch(APPS_SCRIPT_BOOKING_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                    } catch (err) {
+                        console.warn('Error al conectar con Apps Script:', err);
+                    }
+                }
+
+                const [y, m, d] = payload.date.split('-').map(Number);
+                const [hh, mm] = payload.time.split(':').map(Number);
+                const startObj = new Date(y, m - 1, d, hh, mm);
+                const endObj = new Date(startObj.getTime() + payload.duration * 60000);
+                bloquesOcupados.push({ start: startObj.toISOString(), end: endObj.toISOString() });
+
+                const fechaLegible = formatReadableDate(payload.date);
+                const fechaCap = fechaLegible.charAt(0).toUpperCase() + fechaLegible.slice(1);
+
+                document.getElementById('conf-patient').textContent = payload.name;
+                document.getElementById('conf-service').textContent = payload.service;
+                document.getElementById('conf-datetime').textContent = `${fechaCap} · ${payload.time} hrs`;
+                document.getElementById('conf-modality').textContent = payload.modality;
+
+                const mensajeWA = [
+                    'Hola Psicóloga Gabriela, acabo de reservar una hora desde su página web:',
+                    '',
+                    `👤 *Paciente:* ${payload.name}${payload.rut ? ` (${payload.rut})` : ''}`,
+                    `🩺 *Servicio:* ${payload.service}`,
+                    `📅 *Fecha:* ${fechaCap}`,
+                    `⏰ *Hora:* ${payload.time} hrs`,
+                    `💻 *Modalidad:* ${payload.modality}`,
+                    `📧 *Correo:* ${payload.email}`,
+                    '',
+                    'Quedo atento/a a su confirmación. ¡Muchas gracias!'
+                ].join('\n');
+
+                const waLink = document.getElementById('wa-direct-link');
+                waLink.href = `https://wa.me/${CONFIG_AGENDA.whatsappNumero}?text=${encodeURIComponent(mensajeWA)}`;
+
+                document.getElementById('download-ics-btn').onclick = () => {
+                    const pad = n => String(n).padStart(2, '0');
+                    const toICSDate = dt => `${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
+                    const icsContent = [
+                        'BEGIN:VCALENDAR',
+                        'VERSION:2.0',
+                        'PRODID:-//Psic. Gabriela Cruz Cortes//Agenda//ES',
+                        'BEGIN:VEVENT',
+                        `DTSTART:${toICSDate(startObj)}`,
+                        `DTEND:${toICSDate(endObj)}`,
+                        'SUMMARY:Sesión Psicológica - Gabriela Cruz Cortés',
+                        `DESCRIPTION:${payload.service} (${payload.modality})`,
+                        'END:VEVENT',
+                        'END:VCALENDAR'
+                    ].join('\r\n');
+
+                    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `cita-psicologa-gabriela-${payload.date}.ics`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                };
+
+                submitBookingBtn.disabled = false;
+                submitBookingBtn.innerHTML = '<i class="fas fa-check-circle"></i> Confirmar Reserva';
+                goToStep(4);
+            });
+
+            resetBookingBtn.addEventListener('click', () => {
+                selectedDateStr = null;
+                selectedTimeStr = null;
+                goTo3Btn.disabled = true;
+                renderCalendar();
+                goToStep(1);
+            });
+
+            const gasModal = document.getElementById('gas-modal');
+            document.getElementById('open-gas-modal').addEventListener('click', () => gasModal.classList.add('open'));
+            document.getElementById('close-gas-modal').addEventListener('click', () => gasModal.classList.remove('open'));
+            gasModal.addEventListener('click', (e) => { if (e.target === gasModal) gasModal.classList.remove('open'); });
+
+            document.getElementById('copy-gas-btn').addEventListener('click', () => {
+                const code = document.getElementById('gas-code-text').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    const btn = document.getElementById('copy-gas-btn');
+                    btn.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
+                    setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copiar código Apps Script'; }, 2000);
+                });
+            });
+
             async function cargarDisponibilidadGoogle() {
-                slotsHelper.textContent = 'Consultando disponibilidad...';
+                slotsHelper.textContent = 'Consultando disponibilidad en vivo...';
                 const timeMin = hoy.toISOString();
                 const timeMax = new Date(hoy.getTime() + 90 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -891,15 +1790,15 @@
                     bloquesOcupados = [];
                 }
 
-                slotsHelper.textContent = 'Haz clic en cualquier día verde del calendario para ver las horas libres.';
+                slotsHelper.textContent = 'Haz clic en un día disponible del calendario.';
                 renderCalendar();
             }
 
+            renderCalendar();
             cargarDisponibilidadGoogle();
 
-            // Contador de visitas
-          const countElement = document.getElementById('visit-count');
-            const CONTADOR_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT_EXEC';
+            const countElement = document.getElementById('visit-count');
+            const CONTADOR_URL = 'https://script.google.com/macros/s/AKfycbzlOqceLO0h9LvksW3JU5a1REW4bdo_Pc1lK8-slsvdnFGjmvZRpclPF4TauIxIpnD1/exec';
 
             fetch(CONTADOR_URL)
                 .then(r => r.json())
@@ -911,8 +1810,9 @@
                 .catch(() => {
                     countElement.textContent = '1';
                 });
-        })();
+        });
     </script>
+       
 
 </body>
 </html>
