@@ -258,7 +258,7 @@
 
         .docfav-brand-info span {
             font-size: 0.8rem;
-            opacity: 0.9;
+            opacity: 0.92;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -270,25 +270,6 @@
             border-radius: 50%;
             background: #4ade80;
             display: inline-block;
-        }
-
-        .btn-setup-gas {
-            background: rgba(255, 255, 255, 0.15);
-            color: var(--white);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            padding: 7px 14px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-family: 'Poppins', sans-serif;
-            cursor: pointer;
-            transition: background 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .btn-setup-gas:hover {
-            background: rgba(255, 255, 255, 0.28);
         }
 
         /* Stepper (Indicador de 4 pasos) */
@@ -913,44 +894,6 @@
             gap: 8px;
         }
 
-        /* Modal técnico Google Apps Script */
-        .gas-modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .gas-modal-overlay.open { display: flex; }
-
-        .gas-modal {
-            background: var(--white);
-            border-radius: 20px;
-            max-width: 720px;
-            width: 100%;
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 28px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
-        }
-
-        .gas-code-block {
-            background: #1e293b;
-            color: #e2e8f0;
-            padding: 16px;
-            border-radius: 12px;
-            font-family: monospace;
-            font-size: 0.78rem;
-            overflow-x: auto;
-            max-height: 280px;
-            margin: 14px 0;
-            white-space: pre;
-        }
-
         /* Footer & Contador */
         footer {
             text-align: center;
@@ -1064,9 +1007,6 @@
     <!-- ==========================================================
          SECCIÓN DE AGENDAMIENTO PROFESIONAL (ESTILO DOCFAV)
          ========================================================== -->
-    <!-- ==========================================================
-         SECCIÓN DE AGENDAMIENTO PROFESIONAL (ESTILO DOCFAV)
-         ========================================================== -->
     <section id="agendar">
         <div class="section-title">
             <h2>Agenda tu Sesión</h2>
@@ -1083,7 +1023,6 @@
                         <span><span class="status-dot"></span> Agenda conectada a Google Calendar · Lun a Dom (09:00 - 20:00)</span>
                     </div>
                 </div>
- 
             </div>
 
             <!-- Barra de 4 Pasos -->
@@ -1107,7 +1046,7 @@
             </div>
 
             <div class="docfav-body">
-                <!-- PASO 1: SELECCIÓN DE SERVICIO (HTML estático para carga instantánea) -->
+                <!-- PASO 1: SELECCIÓN DE SERVICIO -->
                 <div class="docfav-step-panel active" id="step-1">
                     <h3 class="step-heading">1. Selecciona el motivo o modalidad de consulta</h3>
                     <p class="step-sub">Elige la opción que mejor se adapte a lo que necesitas hoy.</p>
@@ -1162,7 +1101,7 @@
                                 <button type="button" id="prev-month" class="cal-nav-btn" aria-label="Mes anterior">
                                     <i class="fas fa-chevron-left"></i>
                                 </button>
-                                <h3 id="cal-month-title">Mes Año</h3>
+                                <h3 id="cal-month-title">Cargando...</h3>
                                 <button type="button" id="next-month" class="cal-nav-btn" aria-label="Mes siguiente">
                                     <i class="fas fa-chevron-right"></i>
                                 </button>
@@ -1291,8 +1230,8 @@
                         <div class="check-circle">
                             <i class="fas fa-check"></i>
                         </div>
-                        <h3 class="step-heading">¡Tu solicitud de reserva está lista!</h3>
-                        <p class="step-sub">Hemos registrado los detalles de tu sesión. Envía tu confirmación por WhatsApp o descarga el recordatorio en tu calendario.</p>
+                        <h3 class="step-heading">¡Tu reserva ha sido confirmada!</h3>
+                        <p class="step-sub">Tu hora ya quedó agendada en el calendario y enviamos la invitación a tu correo. También puedes enviar aviso por WhatsApp o descargar el recordatorio.</p>
 
                         <div class="summary-card" style="text-align: left; margin-top: 18px;">
                             <div class="summary-item">
@@ -1333,75 +1272,6 @@
         </div>
     </section>
 
-    <!-- Modal con el código de Google Apps Script para escritura automática en Google Calendar + Google Sheets -->
-    <div class="gas-modal-overlay" id="gas-modal">
-        <div class="gas-modal">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="color: var(--primary); font-size: 1.35rem;">Automatización Total con Google Apps Script</h3>
-                <button type="button" id="close-gas-modal" style="background:none; border:none; font-size:1.4rem; cursor:pointer;">&times;</button>
-            </div>
-            <p style="font-size: 0.88rem; color: var(--text-muted);">
-                Actualmente tu calendario ya <strong>lee tus horas ocupadas en vivo</strong> usando tu <code>GOOGLE_API_KEY</code>. Si además quieres que al confirmar una reserva se <strong>cree el evento automáticamente en tu Google Calendar</strong>, se envíe un correo al paciente y se guarde en una planilla (Ficha de Pacientes), pega este código en <a href="https://script.google.com" target="_blank" style="color: var(--primary); font-weight:600;">script.google.com</a> y coloca la URL resultante en <code>APPS_SCRIPT_BOOKING_URL</code>:
-            </p>
-            <div class="gas-code-block" id="gas-code-text">const CALENDAR_ID = 'e33511bb26016df057494d46b3187e2ab88e2e027ba59788355a9aace4735959@group.calendar.google.com';
-
-function doPost(e) {
-  try {
-    const data = JSON.parse(e.postData.contents);
-    const cal = CalendarApp.getCalendarById(CALENDAR_ID);
-    
-    const [y, m, d] = data.date.split('-').map(Number);
-    const [hh, mm] = data.time.split(':').map(Number);
-    const start = new Date(y, m - 1, d, hh, mm);
-    const end = new Date(start.getTime() + (data.duration || 50) * 60000);
-
-    // 1. Verificar que el bloque siga libre
-    const conflicts = cal.getEvents(start, end);
-    if (conflicts.length > 0) {
-      return ContentService.createTextOutput(JSON.stringify({
-        ok: false, error: 'Este horario acaba de ser reservado.'
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    // 2. Crear evento en Google Calendar
-    const title = `Sesión: ${data.name} (${data.service})`;
-    const desc = `Paciente: ${data.name}
-RUT: ${data.rut || 'No informado'}
-Teléfono: ${data.phone}
-Email: ${data.email}
-Modalidad: ${data.modality}
-Motivo: ${data.notes || '-'}`;
-    const event = cal.createEvent(title, start, end, {
-      description: desc,
-      guests: data.email,
-      sendInvites: true
-    });
-
-    // 3. Guardar registro en Google Sheets (opcional: crea una hoja activa)
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (ss) {
-      const sheet = ss.getSheets()[0];
-      sheet.appendRow([new Date(), data.date, data.time, data.name, data.rut, data.email, data.phone, data.service, data.modality, data.notes]);
-    }
-
-    return ContentService.createTextOutput(JSON.stringify({
-      ok: true, eventId: event.getId()
-    })).setMimeType(ContentService.MimeType.JSON);
-
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({
-      ok: false, error: err.toString()
-    })).setMimeType(ContentService.MimeType.JSON);
-  }
-}</div>
-            <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                <button type="button" id="copy-gas-btn" class="btn-step-next" style="padding: 9px 18px; font-size: 0.85rem;">
-                    <i class="fas fa-copy"></i> Copiar código Apps Script
-                </button>
-            </div>
-        </div>
-    </div>
-
     <footer>
         <p>Psicóloga Gabriela Cruz Cortés</p>
         <p>Atención Presencial y Online</p>
@@ -1421,13 +1291,19 @@ Motivo: ${data.notes || '-'}`;
     </footer>
 
     <script>
+        // ==========================================================
+        // CONFIGURACIÓN DE GOOGLE CALENDAR Y APPS SCRIPT
+        // ==========================================================
         const GOOGLE_API_KEY = 'AIzaSyA8k2XvXr33qkdEJS-3ckWzLery04pLjqk';
         const CALENDAR_ID = 'e33511bb26016df057494d46b3187e2ab88e2e027ba59788355a9aace4735959@group.calendar.google.com';
-        const APPS_SCRIPT_BOOKING_URL = 'https://script.google.com/macros/s/AKfycbzlOqceLO0h9LvksW3JU5a1REW4bdo_Pc1lK8-slsvdnFGjmvZRpclPF4TauIxIpnD1/exec';
+
+        // PEGA AQUÍ TU URL /exec DE GOOGLE APPS SCRIPT (EN AMBAS CONSTANTES):
+        const APPS_SCRIPT_BOOKING_URL = 'PEGA_AQUI_TU_URL_EXEC';
+        const CONTADOR_URL = 'PEGA_AQUI_TU_URL_EXEC';
 
         const CONFIG_AGENDA = {
             whatsappNumero: '56964577838',
-            diasLaborales: [0, 1, 2, 3, 4, 5, 6],
+            diasLaborales: [0, 1, 2, 3, 4, 5, 6], // Lunes a Domingo
             horariosBase: [
                 '09:00', '10:00', '11:00', '12:00', '13:00', '14:00',
                 '15:00', '16:00', '17:00', '18:00', '19:00'
@@ -1435,7 +1311,7 @@ Motivo: ${data.notes || '-'}`;
             duracionMinutos: 50
         };
 
-        document.addEventListener('DOMContentLoaded', function () {
+        (function initAgenda() {
             const hoy = new Date();
             hoy.setHours(0, 0, 0, 0);
 
@@ -1482,12 +1358,20 @@ Motivo: ${data.notes || '-'}`;
                 for (let i = 1; i <= 4; i++) {
                     const panel = document.getElementById(`step-${i}`);
                     const pill = document.getElementById(`pill-${i}`);
-                    panel.classList.toggle('active', i === stepNum);
-                    pill.classList.remove('active', 'done');
-                    if (i === stepNum) pill.classList.add('active');
-                    if (i < stepNum) pill.classList.add('done');
+                    if (panel) panel.classList.toggle('active', i === stepNum);
+                    if (pill) {
+                        pill.classList.remove('active', 'done');
+                        if (i === stepNum) pill.classList.add('active');
+                        if (i < stepNum) pill.classList.add('done');
+                    }
                 }
-                document.getElementById('agendar').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                if (stepNum === 2) {
+                    renderCalendar();
+                }
+                const agendarSec = document.getElementById('agendar');
+                if (agendarSec) {
+                    agendarSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
             }
 
             // Selección de tarjetas del Paso 1
@@ -1532,10 +1416,13 @@ Motivo: ${data.notes || '-'}`;
             }
 
             function renderCalendar() {
+                if (!monthTitle || !daysGrid) return;
                 monthTitle.textContent = `${mesesES[currentMonth]} ${currentYear}`;
                 daysGrid.innerHTML = '';
 
-                prevBtn.disabled = (currentYear === hoy.getFullYear() && currentMonth === hoy.getMonth());
+                if (prevBtn) {
+                    prevBtn.disabled = (currentYear === hoy.getFullYear() && currentMonth === hoy.getMonth());
+                }
 
                 const firstDay = new Date(currentYear, currentMonth, 1).getDay();
                 const startDay = firstDay === 0 ? 6 : firstDay - 1;
@@ -1578,7 +1465,7 @@ Motivo: ${data.notes || '-'}`;
             function selectDay(isoStr) {
                 selectedDateStr = isoStr;
                 selectedTimeStr = null;
-                goTo3Btn.disabled = true;
+                if (goTo3Btn) goTo3Btn.disabled = true;
                 renderCalendar();
 
                 const readable = formatReadableDate(isoStr);
@@ -1600,13 +1487,14 @@ Motivo: ${data.notes || '-'}`;
                             document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('active'));
                             btn.classList.add('active');
                             selectedTimeStr = hour;
-                            goTo3Btn.disabled = false;
+                            if (goTo3Btn) goTo3Btn.disabled = false;
                         });
                     }
                     slotsContainer.appendChild(btn);
                 });
             }
 
+            // Formateo automático de RUT chileno
             patientRutInput.addEventListener('input', (e) => {
                 let val = e.target.value.replace(/[^0-9kK]/g, '').toUpperCase();
                 if (val.length > 1) {
@@ -1673,7 +1561,7 @@ Motivo: ${data.notes || '-'}`;
                 submitBookingBtn.disabled = true;
                 submitBookingBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando reserva...';
 
-                if (APPS_SCRIPT_BOOKING_URL) {
+                if (APPS_SCRIPT_BOOKING_URL && APPS_SCRIPT_BOOKING_URL.startsWith('http')) {
                     try {
                         await fetch(APPS_SCRIPT_BOOKING_URL, {
                             method: 'POST',
@@ -1711,7 +1599,8 @@ Motivo: ${data.notes || '-'}`;
                     `📧 *Correo:* ${payload.email}`,
                     '',
                     'Quedo atento/a a su confirmación. ¡Muchas gracias!'
-                ].join('\n');
+                ].join('
+');
 
                 const waLink = document.getElementById('wa-direct-link');
                 waLink.href = `https://wa.me/${CONFIG_AGENDA.whatsappNumero}?text=${encodeURIComponent(mensajeWA)}`;
@@ -1730,7 +1619,8 @@ Motivo: ${data.notes || '-'}`;
                         `DESCRIPTION:${payload.service} (${payload.modality})`,
                         'END:VEVENT',
                         'END:VCALENDAR'
-                    ].join('\r\n');
+                    ].join('
+');
 
                     const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
                     const url = URL.createObjectURL(blob);
@@ -1754,22 +1644,8 @@ Motivo: ${data.notes || '-'}`;
                 goToStep(1);
             });
 
-            const gasModal = document.getElementById('gas-modal');
-            document.getElementById('open-gas-modal').addEventListener('click', () => gasModal.classList.add('open'));
-            document.getElementById('close-gas-modal').addEventListener('click', () => gasModal.classList.remove('open'));
-            gasModal.addEventListener('click', (e) => { if (e.target === gasModal) gasModal.classList.remove('open'); });
-
-            document.getElementById('copy-gas-btn').addEventListener('click', () => {
-                const code = document.getElementById('gas-code-text').textContent;
-                navigator.clipboard.writeText(code).then(() => {
-                    const btn = document.getElementById('copy-gas-btn');
-                    btn.innerHTML = '<i class="fas fa-check"></i> ¡Copiado!';
-                    setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copiar código Apps Script'; }, 2000);
-                });
-            });
-
             async function cargarDisponibilidadGoogle() {
-                slotsHelper.textContent = 'Consultando disponibilidad en vivo...';
+                if (slotsHelper) slotsHelper.textContent = 'Consultando disponibilidad en vivo...';
                 const timeMin = hoy.toISOString();
                 const timeMax = new Date(hoy.getTime() + 90 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -1790,29 +1666,32 @@ Motivo: ${data.notes || '-'}`;
                     bloquesOcupados = [];
                 }
 
-                slotsHelper.textContent = 'Haz clic en un día disponible del calendario.';
+                if (slotsHelper) slotsHelper.textContent = 'Haz clic en un día disponible del calendario.';
                 renderCalendar();
             }
 
+            // Inicialización inmediata al cargar
             renderCalendar();
             cargarDisponibilidadGoogle();
 
+            // Contador de visitas
             const countElement = document.getElementById('visit-count');
-            const CONTADOR_URL = 'https://script.google.com/macros/s/AKfycbzlOqceLO0h9LvksW3JU5a1REW4bdo_Pc1lK8-slsvdnFGjmvZRpclPF4TauIxIpnD1/exec';
-
-            fetch(CONTADOR_URL)
-                .then(r => r.json())
-                .then(data => {
-                    if (data && typeof data.count === 'number') {
-                        countElement.textContent = data.count.toLocaleString('es-CL');
-                    }
-                })
-                .catch(() => {
-                    countElement.textContent = '1';
-                });
-        });
+            if (CONTADOR_URL && CONTADOR_URL.startsWith('http')) {
+                fetch(CONTADOR_URL)
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data && typeof data.count === 'number') {
+                            countElement.textContent = data.count.toLocaleString('es-CL');
+                        }
+                    })
+                    .catch(() => {
+                        countElement.textContent = '1';
+                    });
+            } else {
+                countElement.textContent = '1';
+            }
+        })();
     </script>
-       
 
 </body>
 </html>
