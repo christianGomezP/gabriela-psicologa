@@ -24,7 +24,7 @@
             --border-light: #e2e8e4;
         }
 
-        - { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -219,13 +219,13 @@
             max-width: 980px;
             margin: 0 auto;
             box-shadow: 0 15px 40px rgba(44, 62, 80, 0.08);
-            border: 1px solid rgba(74, 124, 100, 0.18);
+            border: 1px solid rgba(200, 125, 85, 0.22);
             overflow: hidden;
         }
 
-        /* Barra superior del widget */
+        /* Barra superior del widget (Mismo color que "Reservar una cita") */
         .docfav-topbar {
-            background: linear-gradient(135deg, var(--primary) 0%, #3b6652 100%);
+            background: linear-gradient(135deg, var(--accent-warm), #b56c45);
             color: var(--white);
             padding: 20px 28px;
             display: flex;
@@ -246,7 +246,7 @@
             height: 44px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255,255,255,0.8);
+            border: 2px solid rgba(255,255,255,0.85);
         }
 
         .docfav-brand-info h3 {
@@ -258,7 +258,7 @@
 
         .docfav-brand-info span {
             font-size: 0.8rem;
-            opacity: 0.92;
+            opacity: 0.95;
             display: flex;
             align-items: center;
             gap: 6px;
@@ -451,6 +451,54 @@
             font-weight: 700;
             color: var(--primary);
             font-size: 1.05rem;
+        }
+
+        .svc-actions-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .btn-svc-select {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .btn-svc-select:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-svc-mp {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-svc-mp:hover {
+            background: #009ee3;
+            color: var(--white);
+            border-color: #009ee3;
         }
 
         /* PASO 2: Calendario y Horarios */
@@ -830,7 +878,7 @@
             cursor: not-allowed;
         }
 
-        /* PASO 4: Confirmación */
+        /* PASO 4: Confirmación y Mercado Pago */
         .confirmation-box {
             text-align: center;
             max-width: 560px;
@@ -850,11 +898,51 @@
             margin: 0 auto 18px;
         }
 
+        .mp-payment-box {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f0f9ff;
+            border: 1.5px solid #bae6fd;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .mp-payment-box p {
+            font-size: 0.84rem;
+            color: #0369a1;
+            margin-bottom: 12px;
+        }
+
+        .btn-mp-pay {
+            background: linear-gradient(135deg, #009ee3, #007eb5);
+            color: var(--white);
+            border: none;
+            padding: 14px 22px;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            width: 100%;
+            box-shadow: 0 6px 16px rgba(0, 158, 227, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-mp-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(0, 158, 227, 0.38);
+        }
+
         .confirm-actions-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
-            margin-top: 22px;
+            margin-top: 14px;
         }
 
         @media (max-width: 520px) {
@@ -1014,7 +1102,7 @@
         </div>
 
         <div class="docfav-container">
-            <!-- Cabecera del Portal -->
+            <!-- Cabecera del Portal (Color Terracota igual a "Reservar una cita") -->
             <div class="docfav-topbar">
                 <div class="docfav-brand">
                     <img src="gaby_portada.jpeg" alt="Psic. Gabriela Cruz" onerror="this.style.display='none'">
@@ -1058,9 +1146,17 @@
                                 <h4>Primera Consulta / Evaluación</h4>
                                 <p>Sesión inicial de acogida, evaluación clínica y definición de objetivos terapéuticos.</p>
                             </div>
-                            <div class="svc-footer">
-                                <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
-                                <span class="svc-price">$30.000</span>
+                            <div>
+                                <div class="svc-footer">
+                                    <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
+                                    <span class="svc-price">$30.000</span>
+                                </div>
+                                <div class="svc-actions-row">
+                                    <button type="button" class="btn-svc-select">Agendar horario</button>
+                                    <a href="https://mpago.la/2JAy2KK" target="_blank" rel="noopener" class="btn-svc-mp" onclick="event.stopPropagation()">
+                                        <i class="fas fa-credit-card"></i> Pagar con Mercado Pago
+                                    </a>
+                                </div>
                             </div>
                         </div>
 
@@ -1070,9 +1166,17 @@
                                 <h4>Sesión Psicoterapia Individual</h4>
                                 <p>Acompañamiento clínico continuo para adolescentes y adultos en traumas, vínculos y bienestar.</p>
                             </div>
-                            <div class="svc-footer">
-                                <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
-                                <span class="svc-price">$30.000</span>
+                            <div>
+                                <div class="svc-footer">
+                                    <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
+                                    <span class="svc-price">$30.000</span>
+                                </div>
+                                <div class="svc-actions-row">
+                                    <button type="button" class="btn-svc-select">Agendar horario</button>
+                                    <a href="https://mpago.la/2JAy2KK" target="_blank" rel="noopener" class="btn-svc-mp" onclick="event.stopPropagation()">
+                                        <i class="fas fa-credit-card"></i> Pagar con Mercado Pago
+                                    </a>
+                                </div>
                             </div>
                         </div>
 
@@ -1082,9 +1186,17 @@
                                 <h4>Adicciones u Orientación Familiar</h4>
                                 <p>Intervención especializada en recuperación, prevención de recaídas o contención familiar.</p>
                             </div>
-                            <div class="svc-footer">
-                                <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
-                                <span class="svc-price">$35.000</span>
+                            <div>
+                                <div class="svc-footer">
+                                    <span class="svc-meta"><i class="far fa-clock"></i> 50 min</span>
+                                    <span class="svc-price">$35.000</span>
+                                </div>
+                                <div class="svc-actions-row">
+                                    <button type="button" class="btn-svc-select">Agendar horario</button>
+                                    <a href="https://mpago.la/2JAy2KK" target="_blank" rel="noopener" class="btn-svc-mp" onclick="event.stopPropagation()">
+                                        <i class="fas fa-credit-card"></i> Pagar con Mercado Pago
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1224,14 +1336,14 @@
                     </div>
                 </div>
 
-                <!-- PASO 4: CONFIRMACIÓN EXITOSA -->
+                <!-- PASO 4: CONFIRMACIÓN EXITOSA Y PAGO MERCADO PAGO -->
                 <div class="docfav-step-panel" id="step-4">
                     <div class="confirmation-box">
                         <div class="check-circle">
                             <i class="fas fa-check"></i>
                         </div>
                         <h3 class="step-heading">¡Tu reserva ha sido confirmada!</h3>
-                        <p class="step-sub">Tu hora ya quedó agendada en el calendario y enviamos la invitación a tu correo. También puedes enviar aviso por WhatsApp o descargar el recordatorio.</p>
+                        <p class="step-sub">Tu hora ya quedó agendada en el calendario y enviamos la invitación a tu correo. Completa el pago online o envía tu aviso por WhatsApp.</p>
 
                         <div class="summary-card" style="text-align: left; margin-top: 18px;">
                             <div class="summary-item">
@@ -1250,6 +1362,18 @@
                                 <span>Modalidad</span>
                                 <span id="conf-modality">-</span>
                             </div>
+                            <div class="summary-item" style="border-top: 1px dashed #d5ddd8; padding-top: 10px; margin-top: 10px;">
+                                <span>Valor a pagar</span>
+                                <span id="conf-price" style="color: var(--primary); font-size: 1.05rem;">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Módulo Pago Mercado Pago -->
+                        <div class="mp-payment-box">
+                            <p><i class="fas fa-lock"></i> Realiza tu pago de forma segura con tarjeta de débito, crédito o transferencia a través de Mercado Pago:</p>
+                            <a href="https://mpago.la/2JAy2KK" target="_blank" rel="noopener" id="mp-direct-link" class="btn-mp-pay">
+                                <i class="fas fa-credit-card"></i> <span id="mp-btn-label">Pagar sesión con Mercado Pago</span>
+                            </a>
                         </div>
 
                         <div class="confirm-actions-grid">
@@ -1292,12 +1416,13 @@
 
     <script>
         // ==========================================================
-        // CONFIGURACIÓN DE GOOGLE CALENDAR Y APPS SCRIPT
+        // CONFIGURACIÓN DE GOOGLE CALENDAR, APPS SCRIPT Y MERCADO PAGO
         // ==========================================================
         const GOOGLE_API_KEY = 'AIzaSyA8k2XvXr33qkdEJS-3ckWzLery04pLjqk';
         const CALENDAR_ID = 'e33511bb26016df057494d46b3187e2ab88e2e027ba59788355a9aace4735959@group.calendar.google.com';
         const APPS_SCRIPT_BOOKING_URL = 'https://script.google.com/macros/s/AKfycbyI1t9VNZx0qjADhCgMNTMN0Mx070qdUH202P1ysPLfyviFHs9p0kMdw-Bf650o-uitEg/exec';
         const CONTADOR_URL = 'https://script.google.com/macros/s/AKfycbyI1t9VNZx0qjADhCgMNTMN0Mx070qdUH202P1ysPLfyviFHs9p0kMdw-Bf650o-uitEg/exec';
+        const MERCADO_PAGO_URL = 'https://mpago.la/2JAy2KK';
 
         const CONFIG_AGENDA = {
             whatsappNumero: '56964577838',
@@ -1585,6 +1710,13 @@
                 document.getElementById('conf-service').textContent = payload.service;
                 document.getElementById('conf-datetime').textContent = `${fechaCap} · ${payload.time} hrs`;
                 document.getElementById('conf-modality').textContent = payload.modality;
+                document.getElementById('conf-price').textContent = payload.price;
+
+                // Actualizar enlace y texto del botón de Mercado Pago
+                const mpLink = document.getElementById('mp-direct-link');
+                const mpBtnLabel = document.getElementById('mp-btn-label');
+                if (mpLink) mpLink.href = MERCADO_PAGO_URL;
+                if (mpBtnLabel) mpBtnLabel.textContent = `Pagar sesión con Mercado Pago (${payload.price})`;
 
                 const mensajeWA = [
                     'Hola Psicóloga Gabriela, acabo de reservar una hora desde su página web:',
@@ -1594,6 +1726,7 @@
                     `📅 *Fecha:* ${fechaCap}`,
                     `⏰ *Hora:* ${payload.time} hrs`,
                     `💻 *Modalidad:* ${payload.modality}`,
+                    `💰 *Valor:* ${payload.price}`,
                     `📧 *Correo:* ${payload.email}`,
                     '',
                     'Quedo atento/a a su confirmación. ¡Muchas gracias!'
