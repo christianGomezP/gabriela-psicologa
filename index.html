@@ -38,11 +38,11 @@
 
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
 
-        /* Navegación */
+        /* Navegación equilibrada */
         nav {
             padding: 16px 8%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -54,45 +54,118 @@
         }
 
         .logo {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--primary);
             text-decoration: none;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
         }
 
-        /* Hero */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--dark);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .nav-cta {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 1px solid rgba(74, 124, 100, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .nav-links .nav-cta:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        @media (max-width: 680px) {
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+        }
+
+        /* Hero con mayor profundidad y jerarquía */
         .hero {
-            padding: 60px 20px 50px;
+            padding: 75px 20px 65px;
             text-align: center;
-            background: radial-gradient(circle at top right, #f4eee6 0%, #fbf8f3 70%);
-            border-bottom-left-radius: 40px;
-            border-bottom-right-radius: 40px;
+            background: 
+                radial-gradient(circle at 12% 20%, rgba(74, 124, 100, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 88% 80%, rgba(200, 125, 85, 0.11) 0%, transparent 50%),
+                linear-gradient(180deg, #fcf9f5 0%, #f5ede3 100%);
+            border-bottom-left-radius: 48px;
+            border-bottom-right-radius: 48px;
+            border-bottom: 1px solid rgba(200, 125, 85, 0.15);
+        }
+
+        .hero-avatar-wrap {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 24px;
         }
 
         .hero img {
-            width: 140px;
-            height: 140px;
+            width: 175px;
+            height: 175px;
             border-radius: 50%;
             object-fit: cover;
-            margin-bottom: 20px;
-            border: 4px solid var(--white);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border: 5px solid var(--white);
+            box-shadow: 0 14px 32px rgba(44, 62, 80, 0.14);
+            outline: 10px solid rgba(200, 125, 85, 0.12);
+            display: block;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(74, 124, 100, 0.11);
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(74, 124, 100, 0.18);
         }
 
         .hero h1 { 
-            font-size: 2.4rem; 
-            color: var(--primary); 
-            margin-bottom: 12px; 
-            line-height: 1.2;
+            font-size: 2.5rem; 
+            color: var(--dark); 
+            margin-bottom: 16px; 
+            line-height: 1.18;
+            letter-spacing: -0.3px;
         }
 
-        .hero p { 
-            font-size: 1.05rem; 
-            color: #111111; 
+        .hero-subtitle { 
+            font-size: 1.08rem; 
+            color: var(--text-muted); 
             font-weight: 400;
-            max-width: 650px; 
-            margin: 0 auto 8px; 
+            max-width: 600px; 
+            margin: 0 auto 12px; 
+            line-height: 1.65;
+        }
+
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--accent-warm);
+            margin-bottom: 26px;
         }
 
         .btn-primary {
@@ -105,7 +178,7 @@
             font-family: 'Poppins', sans-serif;
             font-size: 1rem;
             font-weight: 600;
-            margin-top: 15px;
+            margin-top: 4px;
             border: none;
             cursor: pointer;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -129,7 +202,7 @@
 
         .section-title h2 {
             font-size: 2.2rem;
-            color: var(--primary);
+            color: var(--dark);
         }
 
         .section-title p {
@@ -226,9 +299,9 @@
             overflow: hidden;
         }
 
-        /* Barra superior del widget (Mismo color claro que "Reservar una cita") */
+        /* Barra superior del widget */
         .docfav-topbar {
-            background: linear-gradient(135deg, var(--accent-warm-light), var(--accent-warm-mid));
+            background: linear-gradient(135deg, #ebb596, #e09e79);
             color: var(--white);
             padding: 20px 28px;
             display: flex;
@@ -241,26 +314,28 @@
         .docfav-brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 16px;
         }
 
         .docfav-brand img {
-            width: 44px;
-            height: 44px;
+            width: 68px;
+            height: 68px;
             border-radius: 50%;
             object-fit: cover;
-            border: 2px solid rgba(255,255,255,0.9);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            flex-shrink: 0;
         }
 
         .docfav-brand-info h3 {
             font-family: 'Poppins', sans-serif;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            margin: 0;
+            margin: 0 0 2px;
         }
 
         .docfav-brand-info span {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             opacity: 0.96;
             display: flex;
             align-items: center;
@@ -273,6 +348,7 @@
             border-radius: 50%;
             background: #4ade80;
             display: inline-block;
+            flex-shrink: 0;
         }
 
         /* Stepper (Indicador de 4 pasos) */
@@ -1026,10 +1102,21 @@
             border-top: 3px solid var(--accent-warm);
         }
 
+        footer .socials {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
         footer .socials a {
             color: var(--primary);
-            margin: 0 10px;
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
             transition: color 0.2s;
         }
 
@@ -1065,15 +1152,22 @@
 
     <nav>
         <a href="#" class="logo">GABRIELA CRUZ CORTÉS</a>
-        <a href="#agendar" style="color: var(--primary); text-decoration: none; font-weight: 600;">Agendar <i class="fas fa-calendar-alt"></i></a>
+        <div class="nav-links">
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#agendar" class="nav-cta">Agendar <i class="fas fa-calendar-alt" style="margin-left: 4px;"></i></a>
+        </div>
     </nav>
 
     <header class="hero">
-        <img src="gaby_portada.jpeg" alt="Psicóloga Gabriela Cruz">
+        <div class="hero-avatar-wrap">
+            <img src="gaby_portada.jpeg" alt="Psicóloga Gabriela Cruz">
+        </div>
+        <br>
+        <span class="hero-badge">Psicología clínica · Salud mental</span>
         <h1>Tu bienestar empieza hoy</h1>
-        <p>Psicología clínica | Salud mental</p>
-        <p>Acompañamiento profesional; traumas, vínculos y reflexiones de vida</p>
-        <p>Escribamos tu historia</p>
+        <p class="hero-subtitle">Acompañamiento profesional en traumas, vínculos y reflexiones de vida.</p>
+        <p class="hero-tagline">«Escribamos tu historia»</p>
         <a href="#agendar" class="btn-primary">Reservar una cita</a>
     </header>
 
@@ -1136,7 +1230,7 @@
         </div>
 
         <div class="docfav-container">
-            <!-- Cabecera del Portal (Mismo color claro que "Reservar una cita") -->
+            <!-- Cabecera del Portal -->
             <div class="docfav-topbar">
                 <div class="docfav-brand">
                     <img src="gaby_portada.jpeg" alt="Psic. Gabriela Cruz" onerror="this.style.display='none'">
@@ -1432,10 +1526,13 @@
     <footer>
         <p>Psicóloga Gabriela Cruz Cortés</p>
         <p>Atención Presencial y Online</p>
-        <div class="socials" style="margin-top: 20px;">
-            <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
-            <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
-            <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+        <div class="socials">
+            <a href="https://www.instagram.com/ps.gabrielacruz/" target="_blank" rel="noopener">
+                <i class="fab fa-instagram fa-lg"></i> @ps.gabrielacruz
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ps.gabrielacruzc@gmail.com&su=Consulta%20Psicol%C3%B3gica" target="_blank" rel="noopener">
+                <i class="fas fa-envelope fa-lg"></i> ps.gabrielacruzc@gmail.com
+            </a>
         </div>
 
         <!-- Contador de visitas -->
