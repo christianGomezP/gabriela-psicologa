@@ -19,6 +19,7 @@
             --accent-warm-light: #de9b76; /* Terracota claro */
             --accent-warm-mid: #ce865f;   /* Terracota medio suave */
             --accent-gold: #d4a359;    /* Mostaza / Dorado suave */
+            --slate-blue: #7b8898;     /* Gris azulado suave para 3ra dimensión */
             --dark: #2c3e50;
             --text-muted: #5a6b61;
             --bg-warm: #fcf9f5;        /* Beige cálido orgánico */
@@ -64,7 +65,7 @@
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
         }
 
         .nav-links a {
@@ -94,7 +95,7 @@
             color: var(--white);
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 760px) {
             .nav-links a:not(.nav-cta) {
                 display: none;
             }
@@ -284,6 +285,501 @@
             color: #666;
             margin-bottom: 10px;
             flex-grow: 1;
+        }
+
+        /* =========================================
+           TERMÓMETRO DE ESTRÉS Y AGOTAMIENTO EMOCIONAL
+           ========================================= */
+        .thermo-section {
+            background-color: var(--bg-warm);
+        }
+
+        .thermo-card {
+            background: var(--white);
+            border: 1px solid rgba(74, 124, 100, 0.16);
+            border-radius: 26px;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 38px;
+            box-shadow: 0 14px 36px rgba(44, 62, 80, 0.06);
+        }
+
+        @media (max-width: 640px) {
+            .thermo-card {
+                padding: 28px 20px;
+            }
+        }
+
+        .thermo-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f4efe8;
+            color: var(--dark);
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 18px;
+        }
+
+        .thermo-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: inline-block;
+        }
+
+        .thermo-intro-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.22;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .thermo-intro-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        .thermo-intro-desc {
+            font-size: 1.02rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            margin-bottom: 28px;
+            max-width: 720px;
+        }
+
+        .thermo-features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 720px) {
+            .thermo-features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .thermo-feature-box {
+            background: #faf7f2;
+            border: 1px solid #efe9df;
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .thermo-feature-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .thermo-feature-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .thermo-disclaimer {
+            background: #f4f8f6;
+            border: 1px solid #d4e3db;
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .thermo-disclaimer i {
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .btn-thermo-start {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px 32px;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(74, 124, 100, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-thermo-start:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Pantalla de Preguntas */
+        .thermo-progress-wrap {
+            margin-bottom: 26px;
+        }
+
+        .thermo-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .thermo-dimension-tag {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+        }
+
+        .thermo-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #edf2ef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .thermo-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent-warm-light));
+            width: 11%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .thermo-question-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.28rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .thermo-question-sub {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .thermo-options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .thermo-option-btn {
+            width: 100%;
+            text-align: left;
+            padding: 15px 20px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-light);
+            background: var(--white);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.18s ease;
+        }
+
+        .thermo-option-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-soft);
+            transform: translateX(4px);
+        }
+
+        .thermo-option-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .thermo-option-btn .opt-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .thermo-option-btn.selected .opt-circle {
+            border-color: var(--white);
+            background: var(--white);
+        }
+
+        /* Pantalla de Resultados */
+        .thermo-result-header {
+            background: #faf7f2;
+            border: 1px solid #efe9df;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .thermo-level-badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .level-low { background: #dcfce7; color: #166534; }
+        .level-mid { background: #fef3c7; color: #92400e; }
+        .level-high { background: #fee2e2; color: #991b1b; }
+
+        .thermo-result-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.35rem;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .thermo-result-header p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Gráfico de Barras por Dimensión */
+        .thermo-chart-box {
+            background: #faf7f2;
+            border: 1px solid #efe9df;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .thermo-chart-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .thermo-chart-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+        }
+
+        .bar-chart-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 200px 1fr 48px;
+            align-items: center;
+            gap: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .bar-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+
+        .bar-label {
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--dark);
+            text-align: right;
+        }
+
+        @media (max-width: 640px) {
+            .bar-label {
+                text-align: left;
+            }
+        }
+
+        .bar-track {
+            position: relative;
+            height: 24px;
+            background: #efeae2;
+            border-radius: 6px;
+            overflow: hidden;
+            background-image: linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px);
+            background-size: 33.33% 100%;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 0 8px 8px 0;
+            transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            width: 0%;
+        }
+
+        .bar-fill-green { background: #779688; }
+        .bar-fill-warm { background: #dfa579; }
+        .bar-fill-slate { background: #828e9e; }
+
+        .bar-score {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .bar-axis-row {
+            display: grid;
+            grid-template-columns: 200px 1fr 48px;
+            gap: 14px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 640px) {
+            .bar-axis-row {
+                grid-template-columns: 1fr;
+            }
+            .bar-axis-spacer { display: none; }
+        }
+
+        .bar-axis-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border-top: 1px solid #dcd5c9;
+            padding-top: 4px;
+        }
+
+        /* Caja de Recomendaciones Prácticas */
+        .thermo-tips-box {
+            background: var(--white);
+            border: 1.5px solid var(--border-light);
+            border-radius: 18px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+        }
+
+        .thermo-tips-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .thermo-tips-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .thermo-tips-list li {
+            font-size: 0.88rem;
+            color: var(--dark);
+            padding-left: 22px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .thermo-tips-list li::before {
+            content: '•';
+            color: var(--accent-warm);
+            font-weight: 700;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 4px;
+            top: -3px;
+        }
+
+        /* Bloque CTA hacia WhatsApp y Reserva (Igual a la 2da captura) */
+        .thermo-cta-box {
+            background: #eef5f1;
+            border: 1px solid #cce0d5;
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .thermo-cta-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .thermo-cta-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-thermo-wa {
+            background: #4e6e5d;
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 24px;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.96rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(78, 110, 93, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-thermo-wa:hover {
+            background: #3d594a;
+            transform: translateY(-2px);
+        }
+
+        .thermo-secondary-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn-thermo-agenda {
+            color: var(--primary-dark);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: underline;
         }
 
         /* =========================================
@@ -1155,6 +1651,7 @@
         <div class="nav-links">
             <a href="#sobre-mi">Sobre mí</a>
             <a href="#servicios">Servicios</a>
+            <a href="#termometro">Autoevaluación</a>
             <a href="#agendar" class="nav-cta">Agendar <i class="fas fa-calendar-alt" style="margin-left: 4px;"></i></a>
         </div>
     </nav>
@@ -1221,9 +1718,155 @@
     </section>
 
     <!-- ==========================================================
+         TERMÓMETRO DE ESTRÉS Y AGOTAMIENTO EMOCIONAL
+         ========================================================== -->
+    <section id="termometro" class="thermo-section">
+        <div class="thermo-card">
+            <!-- PANTALLA 1: BIENVENIDA -->
+            <div id="thermo-screen-intro">
+                <div class="thermo-pill">
+                    <span class="thermo-pill-dot"></span> Chequeo de bienestar emocional
+                </div>
+                <h2 class="thermo-intro-title">Termómetro de Estrés y Agotamiento Emocional</h2>
+                <p class="thermo-intro-desc">
+                    A veces normalizamos el cansancio constante hasta que nuestro cuerpo o mente nos piden detenernos. Responde estas <strong>9 preguntas breves</strong> sobre cómo te has sentido durante las últimas dos semanas para identificar tu nivel de carga actual.
+                </p>
+
+                <div class="thermo-features-grid">
+                    <div class="thermo-feature-box">
+                        <h4>1. Rápido</h4>
+                        <p>Toma menos de 2 minutos completarlo.</p>
+                    </div>
+                    <div class="thermo-feature-box">
+                        <h4>2. Visual</h4>
+                        <p>Gráfico detallado por área de desgaste.</p>
+                    </div>
+                    <div class="thermo-feature-box">
+                        <h4>3. Práctico</h4>
+                        <p>Recibe ejercicios según tu resultado.</p>
+                    </div>
+                </div>
+
+                <div class="thermo-disclaimer">
+                    <i class="fas fa-info-circle"></i>
+                    <span><strong>Nota importante:</strong> Esta es una herramienta de orientación y autoconocimiento. No reemplaza una evaluación ni un diagnóstico clínico profesional.</span>
+                </div>
+
+                <button type="button" id="thermo-start-btn" class="btn-thermo-start">
+                    Comenzar chequeo <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- PANTALLA 2: PREGUNTAS -->
+            <div id="thermo-screen-quiz" style="display: none;">
+                <div class="thermo-progress-wrap">
+                    <div class="thermo-progress-meta">
+                        <span id="thermo-q-counter">Pregunta 1 de 9</span>
+                        <span id="thermo-q-dim" class="thermo-dimension-tag">Agotamiento Físico/Mental</span>
+                    </div>
+                    <div class="thermo-progress-bar">
+                        <div id="thermo-progress-fill" class="thermo-progress-fill"></div>
+                    </div>
+                </div>
+
+                <p class="thermo-question-sub">Durante las últimas dos semanas, ¿con qué frecuencia...</p>
+                <h3 id="thermo-question-text" class="thermo-question-title">Cargando pregunta...</h3>
+
+                <div id="thermo-options-container" class="thermo-options-list"></div>
+
+                <div class="docfav-actions" style="margin-top: 28px;">
+                    <button type="button" id="thermo-prev-btn" class="btn-step-back">
+                        <i class="fas fa-arrow-left"></i> Anterior
+                    </button>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">Selecciona una opción para avanzar</span>
+                </div>
+            </div>
+
+            <!-- PANTALLA 3: INFORME DE RESULTADOS -->
+            <div id="thermo-screen-result" style="display: none;">
+                <div class="thermo-pill">
+                    <span class="thermo-pill-dot"></span> Informe de orientación personal
+                </div>
+
+                <div class="thermo-result-header">
+                    <span id="thermo-level-badge" class="thermo-level-badge level-mid">Carga Moderada</span>
+                    <h3 id="thermo-result-title">Tu nivel de desgaste actual es moderado</h3>
+                    <p id="thermo-result-desc">Descripción del resultado...</p>
+                </div>
+
+                <!-- Gráfico de Barras por Dimensión -->
+                <div class="thermo-chart-box">
+                    <h4>Desglose por área de impacto</h4>
+                    <p class="thermo-chart-sub">Puntaje por dimensión (máximo 9 puntos por área)</p>
+
+                    <div class="bar-chart-wrapper">
+                        <div class="bar-row">
+                            <span class="bar-label">Agotamiento Físico/Mental</span>
+                            <div class="bar-track">
+                                <div id="bar-dim-0" class="bar-fill bar-fill-green"></div>
+                            </div>
+                            <span id="score-dim-0" class="bar-score">0 / 9</span>
+                        </div>
+
+                        <div class="bar-row">
+                            <span class="bar-label">Sobrecarga Emocional</span>
+                            <div class="bar-track">
+                                <div id="bar-dim-1" class="bar-fill bar-fill-warm"></div>
+                            </div>
+                            <span id="score-dim-1" class="bar-score">0 / 9</span>
+                        </div>
+
+                        <div class="bar-row">
+                            <span class="bar-label">Desconexión y Descanso</span>
+                            <div class="bar-track">
+                                <div id="bar-dim-2" class="bar-fill bar-fill-slate"></div>
+                            </div>
+                            <span id="score-dim-2" class="bar-score">0 / 9</span>
+                        </div>
+
+                        <div class="bar-axis-row">
+                            <span class="bar-axis-spacer"></span>
+                            <div class="bar-axis-ticks">
+                                <span>0</span>
+                                <span>3</span>
+                                <span>6</span>
+                                <span>9</span>
+                            </div>
+                            <span class="bar-axis-spacer"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejercicios prácticos según el área más alta -->
+                <div class="thermo-tips-box">
+                    <h4 id="thermo-tips-heading"><i class="fas fa-spa"></i> Ejercicios prácticos recomendados para ti</h4>
+                    <ul id="thermo-tips-list" class="thermo-tips-list"></ul>
+                </div>
+
+                <!-- Bloque CTA hacia WhatsApp y Reserva -->
+                <div class="thermo-cta-box">
+                    <h4>¿Te gustaría conversar sobre cómo te sientes?</h4>
+                    <p>No tienes que resolver todo solo/a. Puedes escribirme directamente por WhatsApp; ya preparé un mensaje inicial con tu resultado para que no tengas que explicar todo desde cero.</p>
+
+                    <a href="#" target="_blank" rel="noopener" id="thermo-wa-btn" class="btn-thermo-wa">
+                        <i class="fab fa-whatsapp fa-lg"></i> Consultar disponibilidad por WhatsApp
+                    </a>
+
+                    <div class="thermo-secondary-actions">
+                        <a href="#agendar" class="btn-thermo-agenda">O agendar directamente una hora online aquí</a>
+                        <button type="button" id="thermo-restart-btn" class="btn-step-back" style="padding: 8px 16px; font-size: 0.82rem;">
+                            <i class="fas fa-redo"></i> Repetir chequeo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
          SECCIÓN DE AGENDAMIENTO PROFESIONAL (ESTILO DOCFAV)
          ========================================================== -->
-    <section id="agendar">
+    <section id="agendar" style="background-color: #f6f8f7;">
         <div class="section-title">
             <h2>Agenda tu Sesión</h2>
             <p>Selecciona el tipo de consulta, elige tu horario en tiempo real y recibe confirmación inmediata.</p>
@@ -1564,6 +2207,250 @@
             duracionMinutos: 50
         };
 
+        // ==========================================================
+        // LÓGICA DEL TERMÓMETRO DE ESTRÉS Y AGOTAMIENTO EMOCIONAL
+        // ==========================================================
+        (function initTermometro() {
+            const PREGUNTAS = [
+                // Dimensión 0: Agotamiento Físico/Mental (máx 9 pts)
+                {
+                    dim: 0,
+                    dimLabel: 'Agotamiento Físico/Mental',
+                    texto: '¿Te has sentido agotado/a física o mentalmente incluso antes de comenzar tu jornada?'
+                },
+                {
+                    dim: 0,
+                    dimLabel: 'Agotamiento Físico/Mental',
+                    texto: '¿Has tenido dificultad para concentrarte, recordar cosas simples o tomar decisiones cotidianas?'
+                },
+                {
+                    dim: 0,
+                    dimLabel: 'Agotamiento Físico/Mental',
+                    texto: '¿Has notado tensión muscular frecuente, dolores de cabeza o cansancio persistente en tu cuerpo?'
+                },
+                // Dimensión 1: Sobrecarga Emocional (máx 9 pts)
+                {
+                    dim: 1,
+                    dimLabel: 'Sobrecarga Emocional',
+                    texto: '¿Te has sentido irritable, impaciente o con poca tolerancia ante situaciones pequeñas?'
+                },
+                {
+                    dim: 1,
+                    dimLabel: 'Sobrecarga Emocional',
+                    texto: '¿Has tenido la sensación de estar sobrepasado/a por tus responsabilidades o exigencias diarias?'
+                },
+                {
+                    dim: 1,
+                    dimLabel: 'Sobrecarga Emocional',
+                    texto: '¿Te ha costado expresar cómo te sientes o has sentido ganas de llorar o desahogarte sin motivo aparente?'
+                },
+                // Dimensión 2: Desconexión y Descanso (máx 9 pts)
+                {
+                    dim: 2,
+                    dimLabel: 'Desconexión y Descanso',
+                    texto: '¿Has tenido problemas para conciliar el sueño, despertar descansado/a o mantener un sueño reparador?'
+                },
+                {
+                    dim: 2,
+                    dimLabel: 'Desconexión y Descanso',
+                    texto: '¿Te cuesta desconectarte mentalmente del trabajo, estudios o pendientes cuando estás en tu tiempo libre?'
+                },
+                {
+                    dim: 2,
+                    dimLabel: 'Desconexión y Descanso',
+                    texto: '¿Has dejado de disfrutar actividades, hobbies o momentos con personas cercanas que antes te hacían bien?'
+                }
+            ];
+
+            const OPCIONES = [
+                { label: 'Nunca o casi nunca', puntos: 0 },
+                { label: 'Varios días', puntos: 1 },
+                { label: 'Más de la mitad de los días', puntos: 2 },
+                { label: 'Casi todos los días', puntos: 3 }
+            ];
+
+            const EJERCICIOS_POR_DIM = {
+                0: [
+                    '<strong>Pausa de respiración 4-7-8 (2 minutos):</strong> Inhala por la nariz en 4 segundos, sostén el aire 7 segundos y exhala lentamente por la boca en 8 segundos para bajar la activación física.',
+                    '<strong>Escaneo corporal breve:</strong> Detente 3 minutos a mitad del día para soltar hombros, mandíbula y manos; suele acumularse ahí gran parte de la fatiga mental.',
+                    '<strong>Micro-descansos sin pantallas:</strong> Cada 90 minutos de actividad continua, aléjate 5 minutos de cualquier pantalla y mira hacia un punto lejano.'
+                ],
+                1: [
+                    '<strong>Escritura de descarga emocional (5 minutos):</strong> Antes de dormir, anota en papel todo lo que te preocupa o tienes pendiente sin juzgarlo, para sacarlo de tu mente.',
+                    '<strong>Nombrar la emoción sin pelear con ella:</strong> Cuando sientas irritabilidad o agobio, haz una pausa y di internamente: <em>"Estoy sintiendo sobrecarga en este momento, necesito bajar el ritmo"</em>.',
+                    '<strong>Límite saludable del día:</strong> Elige hoy una tarea o compromiso no urgente que puedas postergar o delegar para aliviar tu carga.'
+                ],
+                2: [
+                    '<strong>Ritual de cierre de jornada:</strong> Define una acción concreta (cerrar el computador, cambiar de ropa o dar una caminata corta) que marque el fin de tus obligaciones del día.',
+                    '<strong>Higiene digital nocturna:</strong> Evita noticias, correos o redes sociales al menos 45 minutos antes de acostarte para facilitar un descanso profundo.',
+                    '<strong>Espacio protegido de disfrute:</strong> Agenda 20 minutos esta semana exclusivamente para una actividad placentera sin propósito productivo.'
+                ]
+            };
+
+            let currentIdx = 0;
+            let respuestas = new Array(PREGUNTAS.length).fill(null);
+
+            const screenIntro = document.getElementById('thermo-screen-intro');
+            const screenQuiz = document.getElementById('thermo-screen-quiz');
+            const screenResult = document.getElementById('thermo-screen-result');
+
+            const startBtn = document.getElementById('thermo-start-btn');
+            const prevBtn = document.getElementById('thermo-prev-btn');
+            const restartBtn = document.getElementById('thermo-restart-btn');
+
+            const qCounter = document.getElementById('thermo-q-counter');
+            const qDim = document.getElementById('thermo-q-dim');
+            const progressFill = document.getElementById('thermo-progress-fill');
+            const qText = document.getElementById('thermo-question-text');
+            const optionsContainer = document.getElementById('thermo-options-container');
+
+            function showScreen(name) {
+                screenIntro.style.display = name === 'intro' ? 'block' : 'none';
+                screenQuiz.style.display = name === 'quiz' ? 'block' : 'none';
+                screenResult.style.display = name === 'result' ? 'block' : 'none';
+            }
+
+            function renderQuestion() {
+                const item = PREGUNTAS[currentIdx];
+                qCounter.textContent = `Pregunta ${currentIdx + 1} de ${PREGUNTAS.length}`;
+                qDim.textContent = item.dimLabel;
+                progressFill.style.width = `${((currentIdx + 1) / PREGUNTAS.length) * 100}%`;
+                qText.textContent = item.texto;
+                prevBtn.disabled = currentIdx === 0;
+                prevBtn.style.opacity = currentIdx === 0 ? '0.45' : '1';
+
+                optionsContainer.innerHTML = '';
+                OPCIONES.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'thermo-option-btn';
+                    if (respuestas[currentIdx] === opt.puntos) {
+                        btn.classList.add('selected');
+                    }
+                    btn.innerHTML = `<span>${opt.label}</span><span class="opt-circle"></span>`;
+                    btn.addEventListener('click', () => {
+                        respuestas[currentIdx] = opt.puntos;
+                        if (currentIdx < PREGUNTAS.length - 1) {
+                            currentIdx++;
+                            renderQuestion();
+                        } else {
+                            renderResults();
+                        }
+                    });
+                    optionsContainer.appendChild(btn);
+                });
+            }
+
+            function renderResults() {
+                const scores = [0, 0, 0];
+                PREGUNTAS.forEach((p, idx) => {
+                    scores[p.dim] += (respuestas[idx] || 0);
+                });
+
+                const total = scores[0] + scores[1] + scores[2];
+                const badgeEl = document.getElementById('thermo-level-badge');
+                const titleEl = document.getElementById('thermo-result-title');
+                const descEl = document.getElementById('thermo-result-desc');
+
+                badgeEl.classList.remove('level-low', 'level-mid', 'level-high');
+                let nivelTexto = '';
+
+                if (total <= 8) {
+                    nivelTexto = 'Carga Leve';
+                    badgeEl.classList.add('level-low');
+                    badgeEl.textContent = `Carga Leve (${total}/27 pts)`;
+                    titleEl.textContent = 'Mantienes un buen equilibrio general';
+                    descEl.textContent = 'Tus respuestas sugieren un nivel manejable de estrés en este momento. Seguir cuidando tus espacios de descanso y autocuidado te ayudará a sostener este bienestar.';
+                } else if (total <= 17) {
+                    nivelTexto = 'Carga Moderada';
+                    badgeEl.classList.add('level-mid');
+                    badgeEl.textContent = `Carga Moderada (${total}/27 pts)`;
+                    titleEl.textContent = 'Señales claras de desgaste acumulado';
+                    descEl.textContent = 'Estás sosteniendo una carga importante que ya empieza a reflejarse en tu energía, emociones o descanso. Es un muy buen momento para hacer una pausa y acompañarte profesionalmente antes de llegar al agotamiento.';
+                } else {
+                    nivelTexto = 'Carga Alta';
+                    badgeEl.classList.add('level-high');
+                    badgeEl.textContent = `Carga Alta (${total}/27 pts)`;
+                    titleEl.textContent = 'Tu cuerpo y mente están pidiendo un respiro';
+                    descEl.textContent = 'Reflejas un nivel elevado de desgaste emocional y físico. No tienes por qué cargar con todo esto en soledad; conversar en un espacio terapéutico seguro puede ayudarte a ordenar prioridades y recuperar tu bienestar.';
+                }
+
+                showScreen('result');
+
+                // Animar barras (0 a 9 pts)
+                setTimeout(() => {
+                    for (let d = 0; d < 3; d++) {
+                        const pct = Math.min(100, Math.round((scores[d] / 9) * 100));
+                        document.getElementById(`bar-dim-${d}`).style.width = `${pct}%`;
+                        document.getElementById(`score-dim-${d}`).textContent = `${scores[d]} / 9`;
+                    }
+                }, 80);
+
+                // Determinar área con mayor puntaje para ejercicios prácticos
+                let maxDim = 0;
+                if (scores[1] > scores[maxDim]) maxDim = 1;
+                if (scores[2] > scores[maxDim]) maxDim = 2;
+
+                const nombresDim = [
+                    'Agotamiento Físico/Mental',
+                    'Sobrecarga Emocional',
+                    'Desconexión y Descanso'
+                ];
+
+                document.getElementById('thermo-tips-heading').innerHTML =
+                    `<i class="fas fa-spa"></i> Ejercicios recomendados para tu área principal (${nombresDim[maxDim]})`;
+
+                const tipsList = document.getElementById('thermo-tips-list');
+                tipsList.innerHTML = '';
+                EJERCICIOS_POR_DIM[maxDim].forEach(tip => {
+                    const li = document.createElement('li');
+                    li.innerHTML = tip;
+                    tipsList.appendChild(li);
+                });
+
+                // Preparar enlace directo a WhatsApp con el resumen del chequeo
+                const mensajeWA = [
+                    'Hola Psicóloga Gabriela, acabo de realizar el Termómetro de Bienestar en su página web:',
+                    '',
+                    `📊 *Resultado general:* ${nivelTexto} (${total}/27 pts)`,
+                    `• Agotamiento Físico/Mental: ${scores[0]}/9`,
+                    `• Sobrecarga Emocional: ${scores[1]}/9`,
+                    `• Desconexión y Descanso: ${scores[2]}/9`,
+                    '',
+                    'Me gustaría consultar por disponibilidad para conversar y agendar una sesión.'
+                ].join('\n');
+
+                document.getElementById('thermo-wa-btn').href =
+                    `https://wa.me/${CONFIG_AGENDA.whatsappNumero}?text=${encodeURIComponent(mensajeWA)}`;
+            }
+
+            startBtn.addEventListener('click', () => {
+                currentIdx = 0;
+                respuestas = new Array(PREGUNTAS.length).fill(null);
+                showScreen('quiz');
+                renderQuestion();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentIdx > 0) {
+                    currentIdx--;
+                    renderQuestion();
+                }
+            });
+
+            restartBtn.addEventListener('click', () => {
+                currentIdx = 0;
+                respuestas = new Array(PREGUNTAS.length).fill(null);
+                for (let d = 0; d < 3; d++) {
+                    document.getElementById(`bar-dim-${d}`).style.width = '0%';
+                }
+                showScreen('intro');
+            });
+        })();
+
+        // ==========================================================
+        // LÓGICA DEL SISTEMA DE AGENDAMIENTO
+        // ==========================================================
         (function initAgenda() {
             const hoy = new Date();
             hoy.setHours(0, 0, 0, 0);
